@@ -454,7 +454,7 @@
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">費用 (例如：NT$ 1,200)</label>
-                        <input type="text" id="newFee" value="NT$ 1,200" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                        <input type="text" id="newFee" placeholder="例如：3600 或 NT$ 3,600（系統自動格式化）" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
                     </div>
 
                     <div>
@@ -1268,7 +1268,12 @@
             let customCourses = [];
             try {
                 const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
-                if (savedCustom) customCourses = JSON.parse(savedCustom);
+                if (savedCustom) {
+                    customCourses = JSON.parse(savedCustom).map(c => ({
+                        ...c,
+                        fee: formatFee(c.fee)
+                    }));
+                }
             } catch (e) { console.error('Failed to load custom courses', e); }
 
             try {
@@ -1381,7 +1386,7 @@
                 hours: get(['時數', 'hours']) || '6小時',
                 schedule: get(['開課時段', 'schedule']) || '平日日間班',
                 timeDetail: get(['時間明細', 'timeDetail']) || '',
-                fee: get(['費用', 'fee']) || '請洽機構',
+                fee: formatFee(get(['費用', 'fee']) || '請洽機構'),
                 status: get(['報名狀態', 'status']) || '開放報名中',
                 phone: get(['聯絡電話', 'phone']) || '',
                 url: get(['報名網址', 'url']) || 'https://trains.osha.gov.tw/',
@@ -1415,7 +1420,7 @@
                             hours: item.hours || item['時數'] || '',
                             schedule: item.schedule || item['開課時段'] || '平日日間班',
                             timeDetail: item.timeDetail || '',
-                            fee: item.fee || item['費用'] || '',
+                            fee: formatFee(item.fee || item['費用'] || '請洽機構'),
                             status: item.status || item['報名狀態'] || '開放報名中',
                             phone: item.phone || item['聯絡電話'] || '',
                             url: item.url || item['報名網址'] || 'https://trains.osha.gov.tw/',
@@ -1554,6 +1559,31 @@
                 return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">初訓</span>`;
             }
             return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">複訓</span>`;
+        }
+
+        function formatFee(raw) {
+            if (raw === null || raw === undefined) return '洽詢機構';
+            const str = String(raw).trim();
+            if (!str) return '洽詢機構';
+
+            // 已經是免費或純文字說明（不含任何數字），直接維持原文字
+            if (!/\d/.test(str)) {
+                return str;
+            }
+
+            // 清除千分位逗號、空白、NT$、$、元 後檢查是否為純數字
+            const cleaned = str.replace(/[,，\s]|NT\$|\$|元/gi, '');
+            if (/^\d+(\.\d+)?$/.test(cleaned)) {
+                return `NT$ ${Number(cleaned).toLocaleString('en-US')}`;
+            }
+
+            // 若包含非數字文字（例如：3600 (含講義) 或 NT$ 3,600 (可申請政府補助)）
+            // 將金額數字轉為千分位，並確保前面統一加上 NT$
+            return str.replace(/(NT\$\s*)?(\d{1,3}(?:,\d{3})+|\d+)(?!\d)/gi, (match, prefix, numStr) => {
+                const num = Number(numStr.replace(/,/g, ''));
+                if (isNaN(num)) return match;
+                return `NT$ ${num.toLocaleString('en-US')}`;
+            });
         }
 
         function getStatusBadge(status) {
@@ -1719,7 +1749,7 @@
                             <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
                                 <div>
                                     <span class="text-[11px] text-slate-400 block">訓練費用</span>
-                                    <span class="text-sm font-bold text-brand">${c.fee}</span>
+                                    <span class="text-sm font-bold text-brand">${formatFee(c.fee)}</span>
                                 </div>
                                 <div class="flex items-center gap-2">
                                     <button onclick="openDetailModal('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">
@@ -1763,7 +1793,7 @@
                                 <div class="text-xs text-slate-500">${c.hours} · ${c.schedule}</div>
                             </td>
                             <td class="px-4 py-3 whitespace-nowrap">
-                                <div class="font-bold text-brand text-xs sm:text-sm">${c.fee}</div>
+                                <div class="font-bold text-brand text-xs sm:text-sm">${formatFee(c.fee)}</div>
                                 <div class="mt-1">${getStatusBadge(c.status)}</div>
                             </td>
                             <td class="px-4 py-3 text-right whitespace-nowrap">
@@ -1817,7 +1847,7 @@
                         <div>
                             <span class="text-xs text-slate-400 block">開課狀態 / 費用</span>
                             <div class="flex items-center gap-2 mt-0.5">
-                                <span class="font-bold text-brand">${c.fee}</span>
+                                <span class="font-bold text-brand">${formatFee(c.fee)}</span>
                                 ${getStatusBadge(c.status)}
                             </div>
                         </div>
@@ -1936,7 +1966,7 @@
                 c.endDate,
                 c.hours,
                 c.schedule,
-                c.fee,
+                formatFee(c.fee),
                 c.status,
                 c.phone || '',
                 c.url,
@@ -2087,7 +2117,7 @@
                     hours: document.getElementById('newHours').value.trim() || '6小時',
                     schedule: document.getElementById('newSchedule').value,
                     timeDetail: '',
-                    fee: document.getElementById('newFee').value.trim() || '請洽機構',
+                    fee: formatFee(document.getElementById('newFee').value.trim() || '請洽機構'),
                     status: document.getElementById('newStatus').value,
                     plants: selectedPlants.length > 0 ? selectedPlants : ['竹山廠', '斗六原絲廠', '斗三廠'],
                     url: document.getElementById('newUrl').value.trim(),
