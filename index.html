@@ -1319,6 +1319,8 @@
                 if (savedCustom) {
                     customCourses = JSON.parse(savedCustom).map(c => ({
                         ...c,
+                        startDate: formatDate(c.startDate),
+                        endDate: formatDate(c.endDate),
                         fee: formatFee(c.fee)
                     }));
                 }
@@ -1419,6 +1421,8 @@
             };
             const plantsStr = get(['適用廠區', 'plants']);
             const plants = plantsStr ? plantsStr.split(/[\/,、]/).map(s => s.trim()).filter(Boolean) : ['竹山廠', '斗六原絲廠', '斗三廠'];
+            const startDate = formatDate(get(['開課日期', 'startDate']));
+            const endDate = formatDate(get(['結訓日期', 'endDate'])) || startDate;
             return {
                 id: get(['id', 'ID']) || ('sheet-' + idx),
                 code: get(['課程代碼', 'code']) || '',
@@ -1429,8 +1433,8 @@
                 provider: get(['訓練機構', 'provider']) || '',
                 county: get(['縣市', '開課縣市', 'county']) || '',
                 address: get(['上課地址', 'address']) || '',
-                startDate: get(['開課日期', 'startDate']) || '',
-                endDate: get(['結訓日期', 'endDate']) || get(['開課日期', 'startDate']) || '',
+                startDate,
+                endDate,
                 hours: get(['時數', 'hours']) || '6小時',
                 schedule: get(['開課時段', 'schedule']) || '平日日間班',
                 timeDetail: get(['時間明細', 'timeDetail']) || '',
@@ -1453,28 +1457,32 @@
                     const json = await res.json();
                     const list = Array.isArray(json) ? json : (json.data || json.courses || []);
                     if (list.length > 0) {
-                        courses = list.map((item, idx) => ({
-                            id: item.id || ('gas-' + idx),
-                            code: item.code || item['課程代碼'] || '',
-                            name: item.name || item['課程名稱'] || '',
-                            type: item.type || item['訓練類別'] || '初訓',
-                            category: item.category || item['課程分類'] || '特殊作業人員',
-                            plants: Array.isArray(item.plants) ? item.plants : String(item.plants || item['適用廠區'] || '竹山廠/斗六原絲廠/斗三廠').split(/[\/,、]/).map(s => s.trim()).filter(Boolean),
-                            provider: item.provider || item['訓練機構'] || '',
-                            county: item.county || item['縣市'] || '',
-                            address: item.address || item['上課地址'] || '',
-                            startDate: item.startDate || item['開課日期'] || '',
-                            endDate: item.endDate || item['結訓日期'] || '',
-                            hours: item.hours || item['時數'] || '',
-                            schedule: item.schedule || item['開課時段'] || '平日日間班',
-                            timeDetail: item.timeDetail || '',
-                            fee: formatFee(item.fee || item['費用'] || '請洽機構'),
-                            status: item.status || item['報名狀態'] || '開放報名中',
-                            phone: item.phone || item['聯絡電話'] || '',
-                            url: item.url || item['報名網址'] || 'https://trains.osha.gov.tw/',
-                            notes: item.notes || item['備註'] || '',
-                            isCustom: false
-                        }));
+                        courses = list.map((item, idx) => {
+                            const startDate = formatDate(item.startDate || item['開課日期'] || '');
+                            const endDate = formatDate(item.endDate || item['結訓日期'] || '') || startDate;
+                            return {
+                                id: item.id || ('gas-' + idx),
+                                code: item.code || item['課程代碼'] || '',
+                                name: item.name || item['課程名稱'] || '',
+                                type: item.type || item['訓練類別'] || '初訓',
+                                category: item.category || item['課程分類'] || '特殊作業人員',
+                                plants: Array.isArray(item.plants) ? item.plants : String(item.plants || item['適用廠區'] || '竹山廠/斗六原絲廠/斗三廠').split(/[\/,、]/).map(s => s.trim()).filter(Boolean),
+                                provider: item.provider || item['訓練機構'] || '',
+                                county: item.county || item['縣市'] || '',
+                                address: item.address || item['上課地址'] || '',
+                                startDate,
+                                endDate,
+                                hours: item.hours || item['時數'] || '',
+                                schedule: item.schedule || item['開課時段'] || '平日日間班',
+                                timeDetail: item.timeDetail || '',
+                                fee: formatFee(item.fee || item['費用'] || '請洽機構'),
+                                status: item.status || item['報名狀態'] || '開放報名中',
+                                phone: item.phone || item['聯絡電話'] || '',
+                                url: item.url || item['報名網址'] || 'https://trains.osha.gov.tw/',
+                                notes: item.notes || item['備註'] || '',
+                                isCustom: false
+                            };
+                        });
                         populateProviderDropdown();
                         render();
                         updateCloudStatusUI('gas', nowStr);
@@ -1616,6 +1624,25 @@
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;')
                 .replace(/'/g, '&#39;');
+        }
+
+        function formatDate(raw) {
+            if (!raw) return '';
+            const s = String(raw).trim();
+            if (s.includes('T')) {
+                return s.split('T')[0];
+            }
+            // 處理 YYYY/MM/DD 格式統一轉為 YYYY-MM-DD
+            return s.replace(/\//g, '-');
+        }
+
+        function formatDateRange(start, end) {
+            const s = formatDate(start);
+            const e = formatDate(end);
+            if (!s && !e) return '待公告';
+            if (s && (!e || s === e)) return escapeHtml(s);
+            if (!s && e) return escapeHtml(e);
+            return `${escapeHtml(s)} ~ ${escapeHtml(e)}`;
         }
 
         function formatFee(raw) {
@@ -1790,7 +1817,7 @@
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <i data-lucide="calendar" class="w-4 h-4 text-slate-400 shrink-0"></i>
-                                        <span>${c.startDate} ${c.startDate !== c.endDate ? `~ ${c.endDate}` : ''} (${c.hours})</span>
+                                        <span>${formatDateRange(c.startDate, c.endDate)} (${c.hours})</span>
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <i data-lucide="clock" class="w-4 h-4 text-slate-400 shrink-0"></i>
@@ -1842,7 +1869,7 @@
                                 </div>
                             </td>
                             <td class="px-4 py-3 whitespace-nowrap">
-                                <div class="text-slate-700 font-medium">${c.startDate}</div>
+                                <div class="text-slate-700 font-medium">${formatDateRange(c.startDate, c.endDate)}</div>
                                 <div class="text-xs text-slate-500">${c.hours} · ${c.schedule}</div>
                             </td>
                             <td class="px-4 py-3 whitespace-nowrap">
@@ -1906,7 +1933,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block">開課日期與時數</span>
-                            <span class="font-medium text-slate-700">${c.startDate} ${c.startDate !== c.endDate ? `至 ${c.endDate}` : ''} (${c.hours})</span>
+                            <span class="font-medium text-slate-700">${formatDateRange(c.startDate, c.endDate)} (${c.hours})</span>
                         </div>
                         <div>
                             <span class="text-xs text-slate-400 block">上課時段</span>
@@ -2015,8 +2042,8 @@
                 c.provider,
                 c.county,
                 c.address,
-                c.startDate,
-                c.endDate,
+                formatDate(c.startDate),
+                formatDate(c.endDate),
                 c.hours,
                 c.schedule,
                 formatFee(c.fee),
