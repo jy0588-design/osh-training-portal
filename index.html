@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>職業安全衛生教育訓練課程查詢平台 | 總機構｜竹山廠・斗六原絲廠・斗三廠</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#152a45',
+                        },
+                        brand: {
+                            DEFAULT: '#1e3a5f',
+                            dark: '#152a45',
+                            light: '#2c5282',
+                        },
+                        safety: {
+                            DEFAULT: '#d97706',
+                            light: '#f59e0b',
+                            bg: '#fffbeb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+        }
+        /* Custom Scrollbar for tables and modals */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Notice Banner -->
+    <div class="bg-amber-50 border-b border-amber-200 px-4 py-2 text-xs sm:text-sm text-amber-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span><strong>系統提示：</strong>內建資料為竹山廠（南投縣竹山鎮）、斗六原絲廠及斗三廠（雲林縣斗六市）與鄰近縣市之模擬範例資料庫，供立即測試與操作。您可點擊「新增自訂課程」建立內部常用連結（資料自動儲存於瀏覽器），或「匯出 CSV」進行廠區提報。</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-brand text-white shadow-md sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-safety p-2.5 rounded-xl shadow-inner shrink-0">
+                        <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
+                            職業安全衛生教育訓練課程查詢平台
+                        </h1>
+                        <div class="flex flex-wrap items-center gap-2 mt-1">
+                            <p class="text-xs sm:text-sm text-slate-300 flex items-center gap-1.5">
+                                <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                                總機構｜竹山廠・斗六原絲廠・斗三廠 專用整合系統
+                            </p>
+                            <span id="cloudStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-700/80 text-slate-200 border border-slate-500/50">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
+                                本機預設資料
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="btnOpenCloudModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-indigo-600/90 hover:bg-indigo-500 text-white border border-indigo-400/50 shadow-sm">
+                        <i data-lucide="cloud" class="w-4 h-4"></i>
+                        <span>雲端同步設定</span>
+                    </button>
+                    <a href="https://trains.osha.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-sky-600/90 hover:bg-sky-500 text-white border border-sky-400/50 shadow-sm">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>職安署官方訓練網</span>
+                    </a>
+                    <button id="btnToggleBookmarks" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors bg-slate-800/60 hover:bg-slate-700 text-slate-100 border border-slate-600">
+                        <i data-lucide="bookmark" class="w-4 h-4 text-amber-400"></i>
+                        <span>廠區追蹤清單</span>
+                        <span id="bookmarkCountBadge" class="ml-0.5 bg-amber-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+                    </button>
+                    <button id="btnExportCSV" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-colors">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>匯出篩選結果 (CSV)</span>
+                    </button>
+                    <button id="btnOpenAddModal" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-safety hover:bg-amber-600 text-white shadow-sm transition-colors">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>新增自訂課程</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+        
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">符合條件課程數</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-brand mt-1" id="kpiTotal">0</p>
+                </div>
+                <div class="bg-slate-100 p-3 rounded-xl text-brand">
+                    <i data-lucide="book-open" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">初訓課程 (取得證照)</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-emerald-600 mt-1" id="kpiInitial">0</p>
+                </div>
+                <div class="bg-emerald-50 p-3 rounded-xl text-emerald-600">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">複訓課程 (在職訓練)</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-sky-600 mt-1" id="kpiRefresher">0</p>
+                </div>
+                <div class="bg-sky-50 p-3 rounded-xl text-sky-600">
+                    <i data-lucide="refresh-cw" class="w-6 h-6"></i>
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-xl p-4 sm:p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+                <div>
+                    <p class="text-xs sm:text-sm font-medium text-slate-500">涵蓋訓練機構數</p>
+                    <p class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1" id="kpiProviders">0</p>
+                </div>
+                <div class="bg-amber-50 p-3 rounded-xl text-amber-600">
+                    <i data-lucide="landmark" class="w-6 h-6"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Criteria Filter Panel -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-4">
+                <div class="flex items-center gap-2 text-brand font-bold text-base sm:text-lg">
+                    <i data-lucide="sliders-horizontal" class="w-5 h-5 text-safety"></i>
+                    <span>多種篩選條件</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="btnResetFilters" class="text-xs sm:text-sm text-slate-500 hover:text-brand font-medium inline-flex items-center gap-1 transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        清除所有條件
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Keyword Search -->
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">關鍵字搜尋 (課程名稱 / 機構 / 備註 / 代碼)</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="filterKeyword" placeholder="例如：堆高機、業務主管、南崗、斗六、急救..." 
+                            class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                    </div>
+                </div>
+
+                <!-- County -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課縣市 (含鄰近地區)</label>
+                    <select id="filterCounty" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部縣市</option>
+                        <option value="雲林縣">雲林縣 (斗六/林內/斗南/虎尾/麥寮)</option>
+                        <option value="南投縣">南投縣 (南投/南崗/草屯/埔里)</option>
+                        <option value="彰化縣">彰化縣</option>
+                        <option value="台中市">台中市</option>
+                        <option value="嘉義縣/市">嘉義縣/市</option>
+                    </select>
+                </div>
+
+                <!-- Training Type -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">訓練類別</label>
+                    <select id="filterType" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部 (初訓 + 複訓)</option>
+                        <option value="初訓">初訓 (取得證照)</option>
+                        <option value="複訓">複訓 (在職教育訓練)</option>
+                    </select>
+                </div>
+
+                <!-- Category -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">課程分類</label>
+                    <select id="filterCategory" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部分類</option>
+                        <option value="職業安全衛生管理人員">職業安全衛生管理人員 (業務主管/管理員)</option>
+                        <option value="特殊作業人員">特殊作業人員 (堆高機/天車/缺氧/急救等)</option>
+                        <option value="一般作業人員">一般作業人員</option>
+                    </select>
+                </div>
+
+                <!-- Provider -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">訓練機構</label>
+                    <select id="filterProvider" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部訓練機構</option>
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+
+                <!-- Schedule / Time Slot -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課時段</label>
+                    <select id="filterSchedule" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部時段</option>
+                        <option value="平日日間班">平日日間班</option>
+                        <option value="平日夜間班">平日夜間班</option>
+                        <option value="假日班">假日班</option>
+                    </select>
+                </div>
+
+                <!-- Status -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">報名狀態</label>
+                    <select id="filterStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部狀態</option>
+                        <option value="開放報名中">開放報名中</option>
+                        <option value="即將開課">即將開課</option>
+                        <option value="名額緊張">名額緊張</option>
+                        <option value="已額滿">已額滿</option>
+                    </select>
+                </div>
+
+                <!-- Plant / Factory Filter & Distance Reference -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-1.5">適用廠區 / 距離基準</label>
+                    <select id="filterPlant" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                        <option value="">全部廠區</option>
+                        <option value="竹山廠">竹山廠（南投縣竹山鎮）</option>
+                        <option value="斗六原絲廠">斗六原絲廠（雲林縣斗六市）</option>
+                        <option value="斗三廠">斗三廠（雲林縣斗六市）</option>
+                    </select>
+                </div>
+
+                <!-- Date Range -->
+                <div class="sm:col-span-2 lg:col-span-2 grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課日期 (起)</label>
+                        <input type="date" id="filterDateStart" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1.5">開課日期 (迄)</label>
+                        <input type="date" id="filterDateEnd" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="text-sm font-medium text-slate-600">
+                    共找到 <strong id="resultCount" class="text-brand text-base">0</strong> 筆課程
+                </span>
+                <span id="bookmarkFilterPill" class="hidden inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-300">
+                    <i data-lucide="bookmark" class="w-3 h-3"></i>
+                    僅顯示追蹤清單
+                    <button id="btnClearBookmarkFilter" class="ml-1 hover:text-amber-950">&times;</button>
+                </span>
+            </div>
+
+            <div class="flex items-center bg-white border border-slate-200 rounded-lg p-1 shadow-sm">
+                <button id="btnViewCard" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-brand text-white">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    卡片檢視
+                </button>
+                <button id="btnViewTable" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100">
+                    <i data-lucide="table" class="w-4 h-4"></i>
+                    表格檢視
+                </button>
+            </div>
+        </div>
+
+        <!-- Results Container: Card View -->
+        <section id="cardViewContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            <!-- Dynamically rendered -->
+        </section>
+
+        <!-- Results Container: Table View -->
+        <section id="tableViewContainer" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-xs uppercase tracking-wider">
+                            <th class="px-4 py-3.5 w-10 text-center">追蹤</th>
+                            <th class="px-4 py-3.5">訓練類別</th>
+                            <th class="px-4 py-3.5">課程名稱 / 分類</th>
+                            <th class="px-4 py-3.5">訓練機構 &amp; 地點</th>
+                            <th class="px-4 py-3.5">開課日期 / 時數</th>
+                            <th class="px-4 py-3.5">費用 / 狀態</th>
+                            <th class="px-4 py-3.5 text-right">操作與報名</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody" class="divide-y divide-slate-100">
+                        <!-- Dynamically rendered -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 py-14 px-6 text-center">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-slate-100 text-slate-400 mb-3">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-700">找不到符合條件的課程</h3>
+            <p class="text-sm text-slate-500 mt-1">請嘗試放寬篩選條件、變更縣市，或清除關鍵字後重新查詢。</p>
+            <button id="btnEmptyReset" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium bg-brand text-white hover:bg-brand-dark transition-colors">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                重設所有條件
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>© 2026 職業安全衛生教育訓練課程查詢平台 ｜ 總機構・竹山廠・斗六原絲廠・斗三廠 專用內部工具</p>
+            <p>※ 實際開課日期、費用及名額請以各訓練機構官方公告為準。</p>
+        </div>
+    </footer>
+
+    <!-- Course Detail Modal -->
+    <div id="detailModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div id="detailModalContent">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Custom Course Modal -->
+    <div id="addModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="sticky top-0 bg-brand text-white px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="w-5 h-5 text-amber-400"></i>
+                    <h2 class="text-lg font-bold">新增自訂課程 / 訓練機構連結</h2>
+                </div>
+                <button id="btnCloseAddModal" class="text-slate-300 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <form id="addCourseForm" class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">課程名稱 <span class="text-red-500">*</span></label>
+                        <input type="text" id="newName" required placeholder="例如：乙種職業安全衛生業務主管(初訓)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand/30">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">訓練類別 <span class="text-red-500">*</span></label>
+                        <select id="newType" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="初訓">初訓 (取得證照)</option>
+                            <option value="複訓">複訓 (在職教育訓練)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">課程分類 <span class="text-red-500">*</span></label>
+                        <select id="newCategory" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="職業安全衛生管理人員">職業安全衛生管理人員</option>
+                            <option value="特殊作業人員">特殊作業人員</option>
+                            <option value="一般作業人員">一般作業人員</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">訓練機構名稱 <span class="text-red-500">*</span></label>
+                        <input type="text" id="newProvider" required placeholder="例如：財團法人中國生產力中心" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">開課縣市 <span class="text-red-500">*</span></label>
+                        <select id="newCounty" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="雲林縣">雲林縣</option>
+                            <option value="南投縣">南投縣</option>
+                            <option value="彰化縣">彰化縣</option>
+                            <option value="台中市">台中市</option>
+                            <option value="嘉義縣/市">嘉義縣/市</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">詳細上課地址 <span class="text-red-500">*</span></label>
+                        <input type="text" id="newAddress" required placeholder="例如：雲林縣斗六市文化路646巷15號" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">開課日期 <span class="text-red-500">*</span></label>
+                        <input type="date" id="newStartDate" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">結訓日期 <span class="text-red-500">*</span></label>
+                        <input type="date" id="newEndDate" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">時數 (例如：18小時)</label>
+                        <input type="text" id="newHours" value="6小時" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">開課時段</label>
+                        <select id="newSchedule" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="平日日間班">平日日間班</option>
+                            <option value="平日夜間班">平日夜間班</option>
+                            <option value="假日班">假日班</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">費用 (例如：NT$ 1,200)</label>
+                        <input type="text" id="newFee" value="NT$ 1,200" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">報名狀態</label>
+                        <select id="newStatus" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+                            <option value="開放報名中">開放報名中</option>
+                            <option value="即將開課">即將開課</option>
+                            <option value="名額緊張">名額緊張</option>
+                            <option value="已額滿">已額滿</option>
+                        </select>
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">官方報名網址 (URL) <span class="text-red-500">*</span></label>
+                        <input type="url" id="newUrl" required placeholder="https://..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">聯絡電話</label>
+                        <input type="text" id="newPhone" placeholder="例如：05-532XXXX" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">課程代碼 / 備註</label>
+                        <input type="text" id="newNotes" placeholder="例如：需攜帶1吋照片2張" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg">
+                    </div>
+
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">適用 / 建議參訓廠區 (可多選)</label>
+                        <div class="flex flex-wrap gap-3 bg-slate-50 p-3 rounded-lg border border-slate-200">
+                            <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer">
+                                <input type="checkbox" name="newPlants" value="竹山廠" class="rounded border-slate-300 text-brand focus:ring-brand" checked>
+                                竹山廠
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer">
+                                <input type="checkbox" name="newPlants" value="斗六原絲廠" class="rounded border-slate-300 text-brand focus:ring-brand" checked>
+                                斗六原絲廠
+                            </label>
+                            <label class="inline-flex items-center gap-1.5 text-sm text-slate-700 cursor-pointer">
+                                <input type="checkbox" name="newPlants" value="斗三廠" class="rounded border-slate-300 text-brand focus:ring-brand" checked>
+                                斗三廠
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" id="btnCancelAddModal" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-lg text-sm font-medium bg-safety hover:bg-amber-600 text-white shadow-sm transition-colors">儲存並加入清單</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cloud Sync (Google Sheets) Settings Modal -->
+    <div id="cloudModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto fade-in">
+            <div class="sticky top-0 bg-indigo-700 text-white px-6 py-4 flex items-center justify-between z-10">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="cloud-cog" class="w-5 h-5 text-indigo-200"></i>
+                    <h2 class="text-lg font-bold">Google 試算表雲端同步設定</h2>
+                </div>
+                <button id="btnCloseCloudModal" class="text-indigo-200 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div class="p-6 space-y-5 text-sm">
+                <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-semibold text-indigo-700 block">目前資料來源狀態</span>
+                        <span id="cloudModalStatusText" class="text-sm font-bold text-slate-800">本機預設資料</span>
+                    </div>
+                    <span id="cloudModalLastSync" class="text-xs text-slate-500"></span>
+                </div>
+
+                <!-- Mode A: Read-only CSV -->
+                <div class="space-y-2 border border-slate-200 rounded-xl p-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">模式 A（唯讀同步，最簡單）</span>
+                    </div>
+                    <label class="block text-xs font-semibold text-slate-700">Google 試算表「發佈到網路」的 CSV 網址</label>
+                    <input type="url" id="cloudCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv" 
+                        class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        操作步驟：開啟 Google 試算表 → 點選「檔案」→「共用」→「發佈到網路」→ 選擇格式為「逗號分隔值 (.csv)」→ 複製網址貼上。
+                    </p>
+                </div>
+
+                <!-- Mode B: Read/Write GAS -->
+                <div class="space-y-2 border border-slate-200 rounded-xl p-4">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">模式 B（雙向讀寫，進階）</span>
+                    </div>
+                    <label class="block text-xs font-semibold text-slate-700">Google Apps Script (GAS) 網頁應用程式網址</label>
+                    <input type="url" id="cloudGasUrl" placeholder="https://script.google.com/macros/s/.../exec" 
+                        class="w-full px-3 py-2 text-xs sm:text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+                    <p class="text-[11px] text-slate-500 leading-relaxed">
+                        若填入 GAS 網址，除了讀取雲端課程外，使用「新增自訂課程」表單送出時會<strong>直接寫入 Google 試算表</strong>，其他同仁重新整理頁面即可看到最新資料。
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                    <button type="button" id="btnExportTemplateCSV" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition-colors">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                        匯出 Google 試算表範本 CSV
+                    </button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" id="btnResetCloudConfig" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition-colors">
+                            恢復預設資料
+                        </button>
+                        <button type="button" id="btnSyncNow" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition-colors">
+                            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                            儲存並立即重新同步
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-[11px] text-slate-600">
+                    <strong>💡 分享小技巧：</strong>您可在網頁網址後方加上參數直接分享給竹山廠、斗六原絲廠、斗三廠同仁，對方打開即會自動連線同步，無須手動設定：
+                    <ul class="list-disc list-inside mt-1 space-y-0.5 font-mono text-[10px] text-slate-500">
+                        <li>模式 A：<code>?csv=試算表CSV網址</code></li>
+                        <li>模式 B：<code>?api=GAS網頁應用程式網址</code></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-800 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2 text-sm fade-in">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Realistic Mock Dataset (20 OSH Courses)
+        // ==========================================
+        const DEFAULT_COURSES = [
+            {
+                id: 'c-001',
+                code: 'YL-MGMT-01',
+                name: '乙種職業安全衛生業務主管',
+                type: '初訓',
+                category: '職業安全衛生管理人員',
+                provider: '雲林縣工業會',
+                county: '雲林縣',
+                address: '雲林縣斗六市雲林路二段313號 (斗六工業區鄰近)',
+                startDate: '2027-01-12',
+                endDate: '2027-01-16',
+                hours: '35小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 5,800',
+                status: '開放報名中',
+                seatsLeft: 14,
+                url: 'https://www.yl-industry.org.tw/',
+                phone: '05-532-4567',
+                plants: ['斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 35 分鐘', '斗六原絲廠': '約 10 分鐘', '斗三廠': '約 12 分鐘' },
+                notes: '需檢附高中職以上畢業證書影本、身分證影本、1吋照片3張。適合斗六原絲廠與斗三廠儲備主管。',
+                isCustom: false
+            },
+            {
+                id: 'c-002',
+                code: 'NT-MGMT-02',
+                name: '丙種職業安全衛生業務主管',
+                type: '初訓',
+                category: '職業安全衛生管理人員',
+                provider: '南投縣工業會',
+                county: '南投縣',
+                address: '南投縣南投市南崗三路20號 (南崗工業區服務中心)',
+                startDate: '2027-01-18',
+                endDate: '2027-01-20',
+                hours: '21小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 4,000',
+                status: '名額緊張',
+                seatsLeft: 3,
+                url: 'https://www.nt-industry.org.tw/pages/%E8%AA%B2%E7%A8%8B%E5%A0%B1%E5%90%8D',
+                phone: '049-225-3321',
+                plants: ['竹山廠'],
+                driveTimes: { '竹山廠': '約 28 分鐘', '斗六原絲廠': '約 40 分鐘', '斗三廠': '約 42 分鐘' },
+                notes: '位於南崗工業區內，適合竹山廠同仁就近派訓。',
+                isCustom: false
+            },
+            {
+                id: 'c-003',
+                code: 'YL-SPEC-01',
+                name: '荷重在一公噸以上之堆高機操作人員',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '社團法人中華民國工業安全衛生協會 (ISHA)',
+                county: '雲林縣',
+                address: '雲林縣虎尾鎮光復路188號 (虎尾職訓場)',
+                startDate: '2027-01-23',
+                endDate: '2027-01-31',
+                hours: '18小時',
+                schedule: '假日班',
+                timeDetail: '08:00 - 17:00',
+                fee: 'NT$ 4,800',
+                status: '開放報名中',
+                seatsLeft: 9,
+                url: 'https://www.isha.org.tw/',
+                phone: '05-633-8890',
+                plants: ['斗六原絲廠', '斗三廠', '竹山廠'],
+                driveTimes: { '竹山廠': '約 45 分鐘', '斗六原絲廠': '約 22 分鐘', '斗三廠': '約 25 分鐘' },
+                notes: '含術科實機操作練習，結訓後協助報考勞動部技術士技能檢定。',
+                isCustom: false
+            },
+            {
+                id: 'c-004',
+                code: 'NT-REFR-01',
+                name: '職業安全衛生業務主管 (甲/乙/丙種)',
+                type: '複訓',
+                category: '職業安全衛生管理人員',
+                provider: '社團法人中華產業協會 (CHIA)',
+                county: '南投縣',
+                address: '南投縣草屯鎮太平路一段120號',
+                startDate: '2027-01-25',
+                endDate: '2027-01-25',
+                hours: '6小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 16:00',
+                fee: 'NT$ 1,200',
+                status: '開放報名中',
+                seatsLeft: 22,
+                url: 'https://chia.org.tw/',
+                phone: '049-231-5566',
+                plants: ['竹山廠'],
+                driveTimes: { '竹山廠': '約 32 分鐘', '斗六原絲廠': '約 48 分鐘', '斗三廠': '約 50 分鐘' },
+                notes: '每2年需完成6小時在職教育訓練。請攜帶原結業證書影本查驗。',
+                isCustom: false
+            },
+            {
+                id: 'c-005',
+                code: 'TC-SPEC-02',
+                name: '固定式起重機 (天車) 操作人員 (3公噸以上)',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '財團法人中國生產力中心 (CPC)',
+                county: '台中市',
+                address: '台中市西屯區工業區三十八路189號',
+                startDate: '2027-02-02',
+                endDate: '2027-02-06',
+                hours: '38小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 17:00',
+                fee: 'NT$ 6,500',
+                status: '即將開課',
+                seatsLeft: 7,
+                url: 'https://www.cpc.org.tw/',
+                phone: '04-2350-5038',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 55 分鐘', '斗六原絲廠': '約 65 分鐘', '斗三廠': '約 65 分鐘' },
+                notes: '台中工業區鄰近國道一號，附設汽機車停車場。',
+                isCustom: false
+            },
+            {
+                id: 'c-006',
+                code: 'YL-REFR-02',
+                name: '一般作業人員在職教育訓練',
+                type: '複訓',
+                category: '一般作業人員',
+                provider: '財團法人中國生產力中心 (CPC 南雲服務處)',
+                county: '雲林縣',
+                address: '雲林縣斗六市雲林路二段313號',
+                startDate: '2027-01-19',
+                endDate: '2027-01-19',
+                hours: '3小時',
+                schedule: '平日夜間班',
+                timeDetail: '18:30 - 21:30',
+                fee: 'NT$ 600',
+                status: '開放報名中',
+                seatsLeft: 30,
+                url: 'https://www.cpc.org.tw/',
+                phone: '05-532-4567',
+                plants: ['斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 35 分鐘', '斗六原絲廠': '約 10 分鐘', '斗三廠': '約 12 分鐘' },
+                notes: '適合廠內一般產線作業人員，可採公司團體報名。',
+                isCustom: false
+            },
+            {
+                id: 'c-007',
+                code: 'NT-SPEC-03',
+                name: '有機溶劑作業主管',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '中國勞工安全衛生管理學會 (CSHM)',
+                county: '南投縣',
+                address: '南投縣南投市工業路12號 (南崗工業區)',
+                startDate: '2027-02-08',
+                endDate: '2027-02-10',
+                hours: '18小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 3,800',
+                status: '開放報名中',
+                seatsLeft: 12,
+                url: 'https://www.cshm.org.tw/',
+                phone: '049-225-9911',
+                plants: ['竹山廠', '斗六原絲廠'],
+                driveTimes: { '竹山廠': '約 28 分鐘', '斗六原絲廠': '約 40 分鐘', '斗三廠': '約 42 分鐘' },
+                notes: '塗裝、清洗、化學品作業區必備主管證照。',
+                isCustom: false
+            },
+            {
+                id: 'c-008',
+                code: 'YL-SPEC-04',
+                name: '急救人員 (含CPR+AED實作)',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '中華民國勞工安全衛生教育協會',
+                county: '雲林縣',
+                address: '雲林縣斗六市成功路45號',
+                startDate: '2027-02-15',
+                endDate: '2027-02-17',
+                hours: '16小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 2,600',
+                status: '名額緊張',
+                seatsLeft: 2,
+                url: 'https://www.aosh.org.tw/',
+                phone: '05-534-2119',
+                plants: ['斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 32 分鐘', '斗六原絲廠': '約 8 分鐘', '斗三廠': '約 10 分鐘' },
+                notes: '請穿著輕便褲裝以利進行CPR實作演練。',
+                isCustom: false
+            },
+            {
+                id: 'c-009',
+                code: 'NT-REFR-03',
+                name: '急救人員在職教育訓練',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '南投縣工業會',
+                county: '南投縣',
+                address: '南投縣南投市南崗三路20號',
+                startDate: '2027-02-20',
+                endDate: '2027-02-20',
+                hours: '3小時',
+                schedule: '假日班',
+                timeDetail: '09:00 - 12:00',
+                fee: 'NT$ 800',
+                status: '開放報名中',
+                seatsLeft: 18,
+                url: 'https://www.nt-industry.org.tw/pages/%E8%AA%B2%E7%A8%8B%E5%A0%B1%E5%90%8D',
+                phone: '049-225-3321',
+                plants: ['竹山廠'],
+                driveTimes: { '竹山廠': '約 28 分鐘', '斗六原絲廠': '約 40 分鐘', '斗三廠': '約 42 分鐘' },
+                notes: '急救人員每3年須接受3小時複訓。',
+                isCustom: false
+            },
+            {
+                id: 'c-010',
+                code: 'CH-SPEC-01',
+                name: '缺氧作業主管 (局限空間)',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '彰化縣工業會',
+                county: '彰化縣',
+                address: '彰化縣彰化市中山路三段300號',
+                startDate: '2027-02-22',
+                endDate: '2027-02-24',
+                hours: '18小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 3,600 (可申請政府補助)',
+                status: '開放報名中',
+                seatsLeft: 11,
+                url: 'https://www.ch-industry.org.tw/main.php?fid=06',
+                phone: '04-725-1234',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 48 分鐘', '斗六原絲廠': '約 50 分鐘', '斗三廠': '約 52 分鐘' },
+                notes: '廠區儲槽清理、污水處理池檢修必備證照。',
+                isCustom: false
+            },
+            {
+                id: 'c-011',
+                code: 'YL-SPEC-05',
+                name: '特定化學物質作業主管',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '社團法人中華民國工業安全衛生協會 (ISHA)',
+                county: '雲林縣',
+                address: '雲林縣麥寮鄉工業路15號 (協力廠訓練中心)',
+                startDate: '2027-03-01',
+                endDate: '2027-03-03',
+                hours: '18小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 4,200',
+                status: '即將開課',
+                seatsLeft: 15,
+                url: 'https://www.isha.org.tw/',
+                phone: '05-681-1122',
+                plants: ['斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 70 分鐘', '斗六原絲廠': '約 45 分鐘', '斗三廠': '約 48 分鐘' },
+                notes: '麥寮鄰近地區開班，適合石化與原絲化工製程人員。',
+                isCustom: false
+            },
+            {
+                id: 'c-012',
+                code: 'TC-MGMT-01',
+                name: '職業安全衛生管理員 (乙級技術士前置)',
+                type: '初訓',
+                category: '職業安全衛生管理人員',
+                provider: '社團法人中華民國工業安全衛生協會 (ISHA)',
+                county: '台中市',
+                address: '台中市南區復興路二段100號',
+                startDate: '2027-03-06',
+                endDate: '2027-04-18',
+                hours: '115小時',
+                schedule: '假日班',
+                timeDetail: '08:30 - 17:30',
+                fee: 'NT$ 15,000',
+                status: '開放報名中',
+                seatsLeft: 8,
+                url: 'https://www.isha.org.tw/',
+                phone: '04-2265-7788',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 50 分鐘', '斗六原絲廠': '約 60 分鐘', '斗三廠': '約 62 分鐘' },
+                notes: '總機構培育專職職安管理員推薦班期，週末上課不影響平日廠務。',
+                isCustom: false
+            },
+            {
+                id: 'c-013',
+                code: 'CY-REFR-01',
+                name: '堆高機操作人員在職教育訓練',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '社團法人中華產業協會 (CHIA)',
+                county: '嘉義縣/市',
+                address: '嘉義市西區博愛路二段450號',
+                startDate: '2027-01-28',
+                endDate: '2027-01-28',
+                hours: '3小時',
+                schedule: '平日日間班',
+                timeDetail: '13:30 - 16:30',
+                fee: 'NT$ 850',
+                status: '開放報名中',
+                seatsLeft: 25,
+                url: 'https://chia.org.tw/',
+                phone: '05-232-9900',
+                plants: ['斗三廠', '斗六原絲廠'],
+                driveTimes: { '竹山廠': '約 55 分鐘', '斗六原絲廠': '約 35 分鐘', '斗三廠': '約 32 分鐘' },
+                notes: '每3年須完成3小時複訓，請攜帶技術士證影本。',
+                isCustom: false
+            },
+            {
+                id: 'c-014',
+                code: 'NT-SPEC-04',
+                name: '防火管理人初訓班',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '中國勞工安全衛生管理學會 (CSHM)',
+                county: '南投縣',
+                address: '南投縣埔里鎮中正路500號',
+                startDate: '2027-02-11',
+                endDate: '2027-02-12',
+                hours: '12小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 2,800',
+                status: '已額滿',
+                seatsLeft: 0,
+                url: 'https://www.cshm.org.tw/',
+                phone: '049-298-1234',
+                plants: ['竹山廠'],
+                driveTimes: { '竹山廠': '約 50 分鐘', '斗六原絲廠': '約 68 分鐘', '斗三廠': '約 70 分鐘' },
+                notes: '目前名額已滿，可電話洽詢候補或報名下期梯次。',
+                isCustom: false
+            },
+            {
+                id: 'c-015',
+                code: 'YL-REFR-03',
+                name: '有機溶劑/特定化學物質作業主管複訓',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '財團法人中國生產力中心 (CPC)',
+                county: '雲林縣',
+                address: '雲林縣斗六市大學路三段 (雲科大產學合作教室)',
+                startDate: '2027-03-10',
+                endDate: '2027-03-10',
+                hours: '6小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 16:00',
+                fee: 'NT$ 1,300',
+                status: '開放報名中',
+                seatsLeft: 19,
+                url: 'https://www.cpc.org.tw/',
+                phone: '05-534-2601',
+                plants: ['斗六原絲廠', '斗三廠', '竹山廠'],
+                driveTimes: { '竹山廠': '約 30 分鐘', '斗六原絲廠': '約 10 分鐘', '斗三廠': '約 12 分鐘' },
+                notes: '每3年須接受6小時在職複訓，合辦班期節省差旅時間。',
+                isCustom: false
+            },
+            {
+                id: 'c-016',
+                code: 'CH-REFR-01',
+                name: '固定式起重機 (天車) 操作人員複訓',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '彰化縣工業會',
+                county: '彰化縣',
+                address: '彰化縣員林市員林大道二段88號',
+                startDate: '2027-02-05',
+                endDate: '2027-02-05',
+                hours: '3小時',
+                schedule: '平日夜間班',
+                timeDetail: '18:30 - 21:30',
+                fee: 'NT$ 900',
+                status: '開放報名中',
+                seatsLeft: 16,
+                url: 'https://www.ch-industry.org.tw/main.php?fid=06',
+                phone: '04-832-7766',
+                plants: ['竹山廠', '斗六原絲廠'],
+                driveTimes: { '竹山廠': '約 38 分鐘', '斗六原絲廠': '約 38 分鐘', '斗三廠': '約 40 分鐘' },
+                notes: '夜間班適合無法於日間抽離產線之技術員。',
+                isCustom: false
+            },
+            {
+                id: 'c-017',
+                code: 'NT-GEN-01',
+                name: '新進一般作業人員安全衛生教育訓練',
+                type: '初訓',
+                category: '一般作業人員',
+                provider: '南投縣工業會',
+                county: '南投縣',
+                address: '南投縣南投市南崗三路20號',
+                startDate: '2027-01-21',
+                endDate: '2027-01-21',
+                hours: '3小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 12:00',
+                fee: 'NT$ 600',
+                status: '開放報名中',
+                seatsLeft: 28,
+                url: 'https://www.nt-industry.org.tw/pages/%E8%AA%B2%E7%A8%8B%E5%A0%B1%E5%90%8D',
+                phone: '049-225-3321',
+                plants: ['竹山廠'],
+                driveTimes: { '竹山廠': '約 28 分鐘', '斗六原絲廠': '約 40 分鐘', '斗三廠': '約 42 分鐘' },
+                notes: '適合竹山廠新進員工報到後委外訓練，含廠內外安全衛生法規概論。',
+                isCustom: false
+            },
+            {
+                id: 'c-016',
+                code: 'CH-REFR-01',
+                name: '固定式起重機 (天車) 操作人員複訓',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '彰化縣工業會',
+                county: '彰化縣',
+                address: '彰化縣員林市員林大道二段88號',
+                startDate: '2027-02-05',
+                endDate: '2027-02-05',
+                hours: '3小時',
+                schedule: '平日夜間班',
+                timeDetail: '18:30 - 21:30',
+                fee: 'NT$ 900',
+                status: '開放報名中',
+                seatsLeft: 16,
+                url: 'https://www.ch-industry.org.tw/',
+                phone: '04-832-7766',
+                plants: ['竹山廠', '斗六原絲廠'],
+                driveTimes: { '竹山廠': '約 38 分鐘', '斗六原絲廠': '約 38 分鐘', '斗三廠': '約 40 分鐘' },
+                notes: '夜間班適合無法於日間抽離產線之技術員。',
+                isCustom: false
+            },
+            {
+                id: 'c-017',
+                code: 'NT-GEN-01',
+                name: '新進一般作業人員安全衛生教育訓練',
+                type: '初訓',
+                category: '一般作業人員',
+                provider: '南投縣工業會',
+                county: '南投縣',
+                address: '南投縣南投市南崗三路20號',
+                startDate: '2027-01-21',
+                endDate: '2027-01-21',
+                hours: '3小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 12:00',
+                fee: 'NT$ 600',
+                status: '開放報名中',
+                seatsLeft: 28,
+                url: 'https://trains.osha.gov.tw/',
+                phone: '049-225-3321',
+                plants: ['竹山廠'],
+                driveTimes: { '竹山廠': '約 28 分鐘', '斗六原絲廠': '約 40 分鐘', '斗三廠': '約 42 分鐘' },
+                notes: '適合竹山廠新進員工報到後委外訓練，含廠內外安全衛生法規概論。(連結導向職安署官方訓練網查詢)',
+                isCustom: false
+            },
+            {
+                id: 'c-018',
+                code: 'CY-SPEC-02',
+                name: '屋頂作業主管安全衛生教育訓練',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '中華民國勞工安全衛生教育協會',
+                county: '嘉義縣/市',
+                address: '嘉義市東區彌陀路238號',
+                startDate: '2027-03-14',
+                endDate: '2027-03-16',
+                hours: '18小時',
+                schedule: '假日班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 3,900',
+                status: '開放報名中',
+                seatsLeft: 13,
+                url: 'https://www.aosh.org.tw/',
+                phone: '05-277-8899',
+                plants: ['斗三廠', '斗六原絲廠'],
+                driveTimes: { '竹山廠': '約 58 分鐘', '斗六原絲廠': '約 38 分鐘', '斗三廠': '約 35 分鐘' },
+                notes: '廠房太陽能板巡檢、屋頂修繕監工必備主管證照。',
+                isCustom: false
+            },
+            {
+                id: 'c-019',
+                code: 'TC-REFR-02',
+                name: '職業安全衛生管理人員 (管理員/管理師) 複訓',
+                type: '複訓',
+                category: '職業安全衛生管理人員',
+                provider: '財團法人中國生產力中心 (CPC)',
+                county: '台中市',
+                address: '台中市西屯區工業區三十八路189號',
+                startDate: '2027-02-26',
+                endDate: '2027-02-27',
+                hours: '12小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 16:00',
+                fee: 'NT$ 2,400',
+                status: '名額緊張',
+                seatsLeft: 4,
+                url: 'https://www.cpc.org.tw/',
+                phone: '04-2350-5038',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 55 分鐘', '斗六原絲廠': '約 65 分鐘', '斗三廠': '約 65 分鐘' },
+                notes: '每2年需完成12小時在職複訓，含最新職安法修法重點解析。',
+                isCustom: false
+            },
+            {
+                id: 'c-020',
+                code: 'YL-SPEC-06',
+                name: '粉塵作業主管',
+                type: '初訓',
+                category: '特殊作業人員',
+                provider: '雲林縣工業會',
+                county: '雲林縣',
+                address: '雲林縣斗六市雲林路二段313號',
+                startDate: '2027-03-18',
+                endDate: '2027-03-20',
+                hours: '18小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 3,700',
+                status: '即將開課',
+                seatsLeft: 10,
+                url: 'https://www.yl-industry.org.tw/',
+                phone: '05-532-4567',
+                plants: ['斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 35 分鐘', '斗六原絲廠': '約 10 分鐘', '斗三廠': '約 12 分鐘' },
+                notes: '研磨、切割、原料粉體處理產線必備。',
+                isCustom: false
+            },
+            {
+                id: 'c-021',
+                code: 'YL-LN-01',
+                name: '有害作業主管在職教育訓練 (有機/特化/粉塵/缺氧)',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '社團法人台灣勞動職業安全衛生協會附設雲林職業訓練中心 (林內)',
+                county: '雲林縣',
+                address: '雲林縣林內鄉九芎村和平路72號',
+                startDate: '2027-01-29',
+                endDate: '2027-01-29',
+                hours: '6小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 16:00',
+                fee: 'NT$ 1,200',
+                status: '開放報名中',
+                seatsLeft: 20,
+                url: 'https://www.5890300.com/class2b.aspx',
+                phone: '(05)589-0300',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 15 分鐘', '斗六原絲廠': '約 15 分鐘', '斗三廠': '約 18 分鐘' },
+                notes: '林內中心緊鄰台3線與國道三號林內交流道，對竹山廠、斗六原絲廠及斗三廠同仁皆非常便利。',
+                isCustom: false
+            },
+            {
+                id: 'c-022',
+                code: 'YL-LN-02',
+                name: '堆高機 / 固定式起重機操作人員在職教育訓練',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '社團法人台灣勞動職業安全衛生協會附設雲林職業訓練中心 (林內)',
+                county: '雲林縣',
+                address: '雲林縣林內鄉九芎村和平路72號',
+                startDate: '2027-02-14',
+                endDate: '2027-02-14',
+                hours: '3小時',
+                schedule: '假日班',
+                timeDetail: '09:00 - 12:00',
+                fee: 'NT$ 850',
+                status: '開放報名中',
+                seatsLeft: 24,
+                url: 'https://www.5890300.com/class2b.aspx',
+                phone: '(05)589-0300',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 15 分鐘', '斗六原絲廠': '約 15 分鐘', '斗三廠': '約 18 分鐘' },
+                notes: '每3年須完成3小時複訓。假日開班不影響三廠平日產線排班。',
+                isCustom: false
+            },
+            {
+                id: 'c-023',
+                code: 'YL-LN-03',
+                name: '一般業職業安全衛生業務主管在職教育訓練',
+                type: '複訓',
+                category: '職業安全衛生管理人員',
+                provider: '社團法人台灣勞動職業安全衛生協會附設雲林職業訓練中心 (林內)',
+                county: '雲林縣',
+                address: '雲林縣林內鄉九芎村和平路72號',
+                startDate: '2027-02-23',
+                endDate: '2027-02-23',
+                hours: '6小時',
+                schedule: '平日日間班',
+                timeDetail: '09:00 - 16:00',
+                fee: 'NT$ 1,200',
+                status: '開放報名中',
+                seatsLeft: 18,
+                url: 'https://www.5890300.com/class2b.aspx',
+                phone: '(05)589-0300',
+                plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 15 分鐘', '斗六原絲廠': '約 15 分鐘', '斗三廠': '約 18 分鐘' },
+                notes: '每2年需完成6小時在職教育訓練，請攜帶原結業證書影本查驗。',
+                isCustom: false
+            },
+            {
+                id: 'c-024',
+                code: 'YL-DN-01',
+                name: '乙種職業安全衛生業務主管 (斗南中心)',
+                type: '初訓',
+                category: '職業安全衛生管理人員',
+                provider: '中華民國工業安全衛生協會 雲林職訓中心 (斗南)',
+                county: '雲林縣',
+                address: '雲林縣斗南鎮延平路二段368號8樓',
+                startDate: '2027-02-16',
+                endDate: '2027-02-20',
+                hours: '35小時',
+                schedule: '平日日間班',
+                timeDetail: '08:30 - 16:30',
+                fee: 'NT$ 5,800',
+                status: '開放報名中',
+                seatsLeft: 15,
+                url: 'https://isha.org.tw/Msite/tech/tech_center_info.aspx?ID=008',
+                phone: '(05)595-4711',
+                plants: ['斗六原絲廠', '斗三廠', '竹山廠'],
+                driveTimes: { '竹山廠': '約 35 分鐘', '斗六原絲廠': '約 15 分鐘', '斗三廠': '約 12 分鐘' },
+                notes: '斗南職訓中心鄰近台1線與斗南火車站，斗三廠與斗六原絲廠交通十分便利。',
+                isCustom: false
+            },
+            {
+                id: 'c-025',
+                code: 'YL-DN-02',
+                name: '固定式起重機 (天車) 操作人員在職教育訓練 (斗南中心)',
+                type: '複訓',
+                category: '特殊作業人員',
+                provider: '中華民國工業安全衛生協會 雲林職訓中心 (斗南)',
+                county: '雲林縣',
+                address: '雲林縣斗南鎮延平路二段368號8樓',
+                startDate: '2027-03-04',
+                endDate: '2027-03-04',
+                hours: '3小時',
+                schedule: '平日夜間班',
+                timeDetail: '18:30 - 21:30',
+                fee: 'NT$ 900',
+                status: '即將開課',
+                seatsLeft: 12,
+                url: 'https://isha.org.tw/Msite/tech/tech_center_info.aspx?ID=008',
+                phone: '(05)595-4711',
+                plants: ['斗六原絲廠', '斗三廠'],
+                driveTimes: { '竹山廠': '約 35 分鐘', '斗六原絲廠': '約 15 分鐘', '斗三廠': '約 12 分鐘' },
+                notes: '夜間班方便廠內天車操作人員下班後就近前往上課，連結直達 ISHA 斗南職訓中心資訊頁。',
+                isCustom: false
+            }
+        ];
+
+        // ==========================================
+        // 2. State Management
+        // ==========================================
+        const STORAGE_KEYS = {
+            CUSTOM_COURSES: 'osh_portal_custom_courses_v1',
+            BOOKMARKS: 'osh_portal_bookmarks_v1',
+            CLOUD_CSV_URL: 'osh_portal_cloud_csv_url_v1',
+            CLOUD_GAS_URL: 'osh_portal_cloud_gas_url_v1'
+        };
+
+        let courses = [];
+        let bookmarks = [];
+        let viewMode = 'card'; // 'card' | 'table'
+        let showOnlyBookmarks = false;
+        let cloudCsvUrl = '';
+        let cloudGasUrl = '';
+        let cloudMode = 'local'; // 'local' | 'csv' | 'gas'
+
+        function loadState() {
+            let customCourses = [];
+            try {
+                const savedCustom = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
+                if (savedCustom) customCourses = JSON.parse(savedCustom);
+            } catch (e) { console.error('Failed to load custom courses', e); }
+
+            try {
+                const savedBookmarks = localStorage.getItem(STORAGE_KEYS.BOOKMARKS);
+                if (savedBookmarks) bookmarks = JSON.parse(savedBookmarks);
+            } catch (e) { console.error('Failed to load bookmarks', e); }
+
+            try {
+                cloudCsvUrl = localStorage.getItem(STORAGE_KEYS.CLOUD_CSV_URL) || '';
+                cloudGasUrl = localStorage.getItem(STORAGE_KEYS.CLOUD_GAS_URL) || '';
+            } catch (e) { console.error('Failed to load cloud settings', e); }
+
+            // Check URL parameters (?csv=... or ?api=...) to auto-connect
+            const params = new URLSearchParams(window.location.search);
+            const paramCsv = params.get('csv');
+            const paramApi = params.get('api');
+            if (paramApi) {
+                cloudGasUrl = paramApi.trim();
+                localStorage.setItem(STORAGE_KEYS.CLOUD_GAS_URL, cloudGasUrl);
+            } else if (paramCsv) {
+                cloudCsvUrl = paramCsv.trim();
+                localStorage.setItem(STORAGE_KEYS.CLOUD_CSV_URL, cloudCsvUrl);
+            }
+
+            courses = [...customCourses, ...DEFAULT_COURSES];
+            updateCloudStatusUI('local');
+        }
+
+        function updateCloudStatusUI(mode, extraText = '') {
+            cloudMode = mode;
+            const badge = document.getElementById('cloudStatusBadge');
+            const modalText = document.getElementById('cloudModalStatusText');
+            const lastSyncEl = document.getElementById('cloudModalLastSync');
+
+            if (mode === 'gas') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/20 text-emerald-100 border border-emerald-400/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>已連線 Google 試算表 (雙向讀寫)`;
+                if (modalText) modalText.textContent = '已連線 Google 試算表（模式 B：雙向讀寫）';
+            } else if (mode === 'csv') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-sky-500/20 text-sky-100 border border-sky-400/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-300"></span>已連線 Google 試算表 (唯讀)`;
+                if (modalText) modalText.textContent = '已連線 Google 試算表（模式 A：唯讀同步）';
+            } else if (mode === 'syncing') {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/20 text-amber-100 border border-amber-400/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-pulse"></span>同步中...`;
+                if (modalText) modalText.textContent = '正在連線同步 Google 試算表...';
+            } else {
+                badge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-slate-700/80 text-slate-200 border border-slate-500/50';
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>本機預設資料`;
+                if (modalText) modalText.textContent = '本機預設資料（尚未連線雲端）';
+            }
+            if (lastSyncEl && extraText) lastSyncEl.textContent = extraText;
+        }
+
+        // RFC 4180 compliant simple CSV parser
+        function parseCSVText(text) {
+            const rows = [];
+            let currentRow = [];
+            let currentVal = '';
+            let inQuotes = false;
+            const cleanText = text.replace(/^\uFEFF/, '');
+            for (let i = 0; i < cleanText.length; i++) {
+                const ch = cleanText[i];
+                const next = cleanText[i + 1];
+                if (inQuotes) {
+                    if (ch === '"' && next === '"') { currentVal += '"'; i++; }
+                    else if (ch === '"') { inQuotes = false; }
+                    else { currentVal += ch; }
+                } else {
+                    if (ch === '"') { inQuotes = true; }
+                    else if (ch === ',') { currentRow.push(currentVal.trim()); currentVal = ''; }
+                    else if (ch === '\r' || ch === '\n') {
+                        if (ch === '\r' && next === '\n') i++;
+                        currentRow.push(currentVal.trim());
+                        if (currentRow.some(v => v !== '')) rows.push(currentRow);
+                        currentRow = [];
+                        currentVal = '';
+                    } else { currentVal += ch; }
+                }
+            }
+            if (currentVal !== '' || currentRow.length > 0) {
+                currentRow.push(currentVal.trim());
+                if (currentRow.some(v => v !== '')) rows.push(currentRow);
+            }
+            return rows;
+        }
+
+        function mapSheetRowToCourse(headers, row, idx) {
+            const get = (keys) => {
+                for (const k of keys) {
+                    const pos = headers.indexOf(k);
+                    if (pos !== -1 && row[pos] !== undefined) return String(row[pos]).trim();
+                }
+                return '';
+            };
+            const plantsStr = get(['適用廠區', 'plants']);
+            const plants = plantsStr ? plantsStr.split(/[\/,、]/).map(s => s.trim()).filter(Boolean) : ['竹山廠', '斗六原絲廠', '斗三廠'];
+            return {
+                id: get(['id', 'ID']) || ('sheet-' + idx),
+                code: get(['課程代碼', 'code']) || '',
+                name: get(['課程名稱', 'name']) || '(未命名課程)',
+                type: get(['訓練類別', 'type']) || '初訓',
+                category: get(['課程分類', 'category']) || '特殊作業人員',
+                plants,
+                provider: get(['訓練機構', 'provider']) || '',
+                county: get(['縣市', '開課縣市', 'county']) || '',
+                address: get(['上課地址', 'address']) || '',
+                startDate: get(['開課日期', 'startDate']) || '',
+                endDate: get(['結訓日期', 'endDate']) || get(['開課日期', 'startDate']) || '',
+                hours: get(['時數', 'hours']) || '6小時',
+                schedule: get(['開課時段', 'schedule']) || '平日日間班',
+                timeDetail: get(['時間明細', 'timeDetail']) || '',
+                fee: get(['費用', 'fee']) || '請洽機構',
+                status: get(['報名狀態', 'status']) || '開放報名中',
+                phone: get(['聯絡電話', 'phone']) || '',
+                url: get(['報名網址', 'url']) || 'https://trains.osha.gov.tw/',
+                notes: get(['備註', 'notes']) || '',
+                isCustom: false
+            };
+        }
+
+        async function syncFromCloud(showSuccessToast = true) {
+            const nowStr = '最後同步：' + new Date().toLocaleTimeString('zh-TW', { hour12: false });
+            if (cloudGasUrl) {
+                try {
+                    updateCloudStatusUI('syncing');
+                    const res = await fetch(cloudGasUrl);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const json = await res.json();
+                    const list = Array.isArray(json) ? json : (json.data || json.courses || []);
+                    if (list.length > 0) {
+                        courses = list.map((item, idx) => ({
+                            id: item.id || ('gas-' + idx),
+                            code: item.code || item['課程代碼'] || '',
+                            name: item.name || item['課程名稱'] || '',
+                            type: item.type || item['訓練類別'] || '初訓',
+                            category: item.category || item['課程分類'] || '特殊作業人員',
+                            plants: Array.isArray(item.plants) ? item.plants : String(item.plants || item['適用廠區'] || '竹山廠/斗六原絲廠/斗三廠').split(/[\/,、]/).map(s => s.trim()).filter(Boolean),
+                            provider: item.provider || item['訓練機構'] || '',
+                            county: item.county || item['縣市'] || '',
+                            address: item.address || item['上課地址'] || '',
+                            startDate: item.startDate || item['開課日期'] || '',
+                            endDate: item.endDate || item['結訓日期'] || '',
+                            hours: item.hours || item['時數'] || '',
+                            schedule: item.schedule || item['開課時段'] || '平日日間班',
+                            timeDetail: item.timeDetail || '',
+                            fee: item.fee || item['費用'] || '',
+                            status: item.status || item['報名狀態'] || '開放報名中',
+                            phone: item.phone || item['聯絡電話'] || '',
+                            url: item.url || item['報名網址'] || 'https://trains.osha.gov.tw/',
+                            notes: item.notes || item['備註'] || '',
+                            isCustom: false
+                        }));
+                        populateProviderDropdown();
+                        render();
+                        updateCloudStatusUI('gas', nowStr);
+                        if (showSuccessToast) showToast(`已從 GAS 同步 ${courses.length} 筆雲端課程`);
+                        return;
+                    }
+                    throw new Error('試算表尚無課程資料');
+                } catch (err) {
+                    console.error('GAS sync failed:', err);
+                    updateCloudStatusUI('local', '同步失敗，已保留本機資料');
+                    showToast('GAS 同步失敗，請確認網址與部署權限');
+                    return;
+                }
+            }
+
+            if (cloudCsvUrl) {
+                try {
+                    updateCloudStatusUI('syncing');
+                    const res = await fetch(cloudCsvUrl);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const text = await res.text();
+                    const rows = parseCSVText(text);
+                    if (rows.length >= 2) {
+                        const headers = rows[0].map(h => h.trim());
+                        const parsed = rows.slice(1).map((r, i) => mapSheetRowToCourse(headers, r, i));
+                        courses = parsed;
+                        populateProviderDropdown();
+                        render();
+                        updateCloudStatusUI('csv', nowStr);
+                        if (showSuccessToast) showToast(`已從 Google 試算表同步 ${courses.length} 筆課程`);
+                        return;
+                    }
+                    throw new Error('CSV 內容為空');
+                } catch (err) {
+                    console.error('CSV sync failed:', err);
+                    updateCloudStatusUI('local', 'CSV 同步失敗，已保留本機資料');
+                    showToast('CSV 讀取失敗，請確認已發佈為 CSV 網址');
+                }
+            }
+        }
+
+        function exportTemplateCSV() {
+            const headers = ['課程代碼', '課程名稱', '訓練類別', '課程分類', '適用廠區', '訓練機構', '縣市', '上課地址', '開課日期', '結訓日期', '時數', '開課時段', '費用', '報名狀態', '聯絡電話', '報名網址', '備註'];
+            const escapeCSV = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+            const rows = DEFAULT_COURSES.map(c => [
+                c.code || '', c.name, c.type, c.category, (c.plants || []).join(' / '),
+                c.provider, c.county, c.address, c.startDate, c.endDate,
+                c.hours, c.schedule, c.fee, c.status, c.phone || '', c.url, c.notes || ''
+            ].map(escapeCSV).join(','));
+            const csvContent = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', '職安衛課程_Google試算表範本.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('已匯出 Google 試算表範本 CSV');
+        }
+
+        function saveCustomCourse(newCourse) {
+            let customCourses = [];
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
+                if (saved) customCourses = JSON.parse(saved);
+            } catch (e) {}
+            customCourses.unshift(newCourse);
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_COURSES, JSON.stringify(customCourses));
+            courses = [newCourse, ...courses];
+        }
+
+        function deleteCustomCourse(id) {
+            let customCourses = [];
+            try {
+                const saved = localStorage.getItem(STORAGE_KEYS.CUSTOM_COURSES);
+                if (saved) customCourses = JSON.parse(saved);
+            } catch (e) {}
+            customCourses = customCourses.filter(c => c.id !== id);
+            localStorage.setItem(STORAGE_KEYS.CUSTOM_COURSES, JSON.stringify(customCourses));
+            courses = courses.filter(c => c.id !== id);
+            bookmarks = bookmarks.filter(bId => bId !== id);
+            localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(bookmarks));
+        }
+
+        function toggleBookmark(id) {
+            if (bookmarks.includes(id)) {
+                bookmarks = bookmarks.filter(bId => bId !== id);
+                showToast('已從廠區追蹤清單移除');
+            } else {
+                bookmarks.push(id);
+                showToast('已加入廠區追蹤清單');
+            }
+            localStorage.setItem(STORAGE_KEYS.BOOKMARKS, JSON.stringify(bookmarks));
+            updateBookmarkBadge();
+            render();
+        }
+
+        // ==========================================
+        // 3. UI Helpers & Badges
+        // ==========================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function updateBookmarkBadge() {
+            document.getElementById('bookmarkCountBadge').textContent = bookmarks.length;
+        }
+
+        function populateProviderDropdown() {
+            const select = document.getElementById('filterProvider');
+            const currentVal = select.value;
+            const providers = [...new Set(courses.map(c => c.provider))].sort();
+            select.innerHTML = '<option value="">全部訓練機構</option>';
+            providers.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p;
+                opt.textContent = p;
+                select.appendChild(opt);
+            });
+            select.value = currentVal;
+        }
+
+        function getTypeBadge(type) {
+            if (type === '初訓') {
+                return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">初訓</span>`;
+            }
+            return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200">複訓</span>`;
+        }
+
+        function getStatusBadge(status) {
+            switch (status) {
+                case '開放報名中':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>開放報名中</span>`;
+                case '即將開課':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200"><span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>即將開課</span>`;
+                case '名額緊張':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>名額緊張</span>`;
+                case '已額滿':
+                    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>已額滿</span>`;
+                default:
+                    return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600">${status}</span>`;
+            }
+        }
+
+        function getPlantBadges(plants = []) {
+            if (!plants || plants.length === 0) return '';
+            const colors = {
+                '竹山廠': 'bg-teal-50 text-teal-700 border-teal-200',
+                '斗六原絲廠': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                '斗三廠': 'bg-rose-50 text-rose-700 border-rose-200'
+            };
+            return plants.map(p => `<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-medium border ${colors[p] || 'bg-slate-50 text-slate-600 border-slate-200'}">${p}</span>`).join('');
+        }
+
+        // ==========================================
+        // 4. Filtering & Rendering
+        // ==========================================
+        function getFilteredCourses() {
+            const keyword = document.getElementById('filterKeyword').value.trim().toLowerCase();
+            const county = document.getElementById('filterCounty').value;
+            const type = document.getElementById('filterType').value;
+            const category = document.getElementById('filterCategory').value;
+            const provider = document.getElementById('filterProvider').value;
+            const schedule = document.getElementById('filterSchedule').value;
+            const status = document.getElementById('filterStatus').value;
+            const plant = document.getElementById('filterPlant').value;
+            const dateStart = document.getElementById('filterDateStart').value;
+            const dateEnd = document.getElementById('filterDateEnd').value;
+
+            return courses.filter(c => {
+                if (showOnlyBookmarks && !bookmarks.includes(c.id)) return false;
+                if (county && c.county !== county) return false;
+                if (type && c.type !== type) return false;
+                if (category && c.category !== category) return false;
+                if (provider && c.provider !== provider) return false;
+                if (schedule && c.schedule !== schedule) return false;
+                if (status && c.status !== status) return false;
+                if (plant && (!c.plants || !c.plants.includes(plant))) return false;
+                if (dateStart && c.startDate < dateStart) return false;
+                if (dateEnd && c.startDate > dateEnd) return false;
+                if (keyword) {
+                    const haystack = `${c.name} ${c.provider} ${c.county} ${c.address} ${(c.plants || []).join(' ')} ${c.notes || ''} ${c.code || ''} ${c.category}`.toLowerCase();
+                    if (!haystack.includes(keyword)) return false;
+                }
+                return true;
+            });
+        }
+
+        function updateKPIs(filtered) {
+            document.getElementById('kpiTotal').textContent = filtered.length;
+            document.getElementById('kpiInitial').textContent = filtered.filter(c => c.type === '初訓').length;
+            document.getElementById('kpiRefresher').textContent = filtered.filter(c => c.type === '複訓').length;
+            document.getElementById('kpiProviders').textContent = new Set(filtered.map(c => c.provider)).size;
+            document.getElementById('resultCount').textContent = filtered.length;
+        }
+
+        function render() {
+            const filtered = getFilteredCourses();
+            updateKPIs(filtered);
+
+            const cardContainer = document.getElementById('cardViewContainer');
+            const tableContainer = document.getElementById('tableViewContainer');
+            const tableBody = document.getElementById('tableBody');
+            const emptyState = document.getElementById('emptyState');
+
+            const bookmarkPill = document.getElementById('bookmarkFilterPill');
+            if (showOnlyBookmarks) bookmarkPill.classList.remove('hidden');
+            else bookmarkPill.classList.add('hidden');
+
+            if (filtered.length === 0) {
+                cardContainer.classList.add('hidden');
+                tableContainer.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            if (viewMode === 'card') {
+                cardContainer.classList.remove('hidden');
+                tableContainer.classList.add('hidden');
+                const selectedPlant = document.getElementById('filterPlant').value;
+                cardContainer.innerHTML = filtered.map(c => {
+                    const isBookmarked = bookmarks.includes(c.id);
+                    const driveHint = (selectedPlant && c.driveTimes && c.driveTimes[selectedPlant])
+                        ? `<span class="ml-1.5 inline-flex items-center text-[11px] font-semibold text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">距${selectedPlant}${c.driveTimes[selectedPlant]}</span>`
+                        : '';
+                    return `
+                        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden fade-in">
+                            <div class="p-5 flex-1 flex flex-col">
+                                <div class="flex items-start justify-between gap-2 mb-3">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${getTypeBadge(c.type)}
+                                        ${getStatusBadge(c.status)}
+                                        ${c.isCustom ? '<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-100 text-purple-700">自訂</span>' : ''}
+                                    </div>
+                                    <button onclick="toggleBookmark('${c.id}')" title="${isBookmarked ? '移除追蹤' : '加入追蹤清單'}"
+                                        class="p-1.5 rounded-lg transition-colors ${isBookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-50'}">
+                                        <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500' : ''}"></i>
+                                    </button>
+                                </div>
+
+                                <h3 class="text-base font-bold text-slate-800 leading-snug mb-1.5 cursor-pointer hover:text-brand transition-colors" onclick="openDetailModal('${c.id}')">
+                                    ${c.name}
+                                </h3>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                                    <span class="text-xs font-medium text-slate-500 mr-1">${c.category}</span>
+                                    ${getPlantBadges(c.plants)}
+                                </div>
+
+                                <div class="space-y-2 text-xs text-slate-600 mt-auto">
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="landmark" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+                                        <span class="font-medium text-slate-700">${c.provider}</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-safety shrink-0 mt-0.5"></i>
+                                        <span><strong>${c.county}</strong>｜${c.address}${driveHint}</span>
+                                    </div>
+                                    <button onclick="toggleBookmark('${c.id}')" title="${isBookmarked ? '移除追蹤' : '加入追蹤清單'}"
+                                        class="p-1.5 rounded-lg transition-colors ${isBookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-400 hover:text-amber-500 hover:bg-slate-50'}">
+                                        <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500' : ''}"></i>
+                                    </button>
+                                </div>
+
+                                <h3 class="text-base font-bold text-slate-800 leading-snug mb-1.5 cursor-pointer hover:text-brand transition-colors" onclick="openDetailModal('${c.id}')">
+                                    ${c.name}
+                                </h3>
+                                <p class="text-xs font-medium text-slate-500 mb-3">${c.category}</p>
+
+                                <div class="space-y-2 text-xs text-slate-600 mt-auto">
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="landmark" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+                                        <span class="font-medium text-slate-700">${c.provider}</span>
+                                    </div>
+                                    <div class="flex items-start gap-2">
+                                        <i data-lucide="map-pin" class="w-4 h-4 text-safety shrink-0 mt-0.5"></i>
+                                        <span><strong>${c.county}</strong>｜${c.address}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="calendar" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                        <span>${c.startDate} ${c.startDate !== c.endDate ? `~ ${c.endDate}` : ''} (${c.hours})</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="clock" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                                        <span>${c.schedule} ${c.timeDetail || ''}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] text-slate-400 block">訓練費用</span>
+                                    <span class="text-sm font-bold text-brand">${c.fee}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button onclick="openDetailModal('${c.id}')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 transition-colors">
+                                        詳細資訊
+                                    </button>
+                                    <a href="${c.url}" target="_blank" rel="noopener noreferrer" 
+                                       class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand hover:bg-brand-dark transition-colors">
+                                        前往報名
+                                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join('');
+            } else {
+                cardContainer.classList.add('hidden');
+                tableContainer.classList.remove('hidden');
+                tableBody.innerHTML = filtered.map(c => {
+                    const isBookmarked = bookmarks.includes(c.id);
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition-colors">
+                            <td class="px-4 py-3 text-center">
+                                <button onclick="toggleBookmark('${c.id}')" class="p-1 rounded ${isBookmarked ? 'text-amber-500' : 'text-slate-300 hover:text-amber-500'}">
+                                    <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500' : ''}"></i>
+                                </button>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">${getTypeBadge(c.type)}</td>
+                            <td class="px-4 py-3">
+                                <button onclick="openDetailModal('${c.id}')" class="font-bold text-slate-800 hover:text-brand text-left">${c.name}</button>
+                                <div class="text-xs text-slate-500 mt-0.5">${c.category}</div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="font-medium text-slate-700">${c.provider}</div>
+                                <div class="text-xs text-slate-500 mt-0.5 flex items-center gap-1">
+                                    <i data-lucide="map-pin" class="w-3 h-3 text-safety"></i>${c.county}
+                                </div>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <div class="text-slate-700 font-medium">${c.startDate}</div>
+                                <div class="text-xs text-slate-500">${c.hours} · ${c.schedule}</div>
+                            </td>
+                            <td class="px-4 py-3 whitespace-nowrap">
+                                <div class="font-bold text-brand text-xs sm:text-sm">${c.fee}</div>
+                                <div class="mt-1">${getStatusBadge(c.status)}</div>
+                            </td>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button onclick="openDetailModal('${c.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-white border border-slate-200 hover:bg-slate-100">詳細</button>
+                                    <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-brand hover:bg-brand-dark">
+                                        報名 <i data-lucide="external-link" class="w-3 h-3"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // 5. Detail Modal
+        // ==========================================
+        function openDetailModal(id) {
+            const c = courses.find(item => item.id === id);
+            if (!c) return;
+            const isBookmarked = bookmarks.includes(c.id);
+            const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address)}`;
+
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('detailModalContent');
+
+            content.innerHTML = `
+                <div class="bg-brand text-white px-6 py-5 flex items-start justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            ${getTypeBadge(c.type)}
+                            <span class="text-xs bg-white/15 px-2 py-0.5 rounded font-medium">${c.category}</span>
+                            ${c.code ? `<span class="text-xs text-slate-300 font-mono">#${c.code}</span>` : ''}
+                        </div>
+                        <h2 class="text-xl font-bold leading-snug">${c.name}</h2>
+                    </div>
+                    <button onclick="closeDetailModal()" class="text-slate-300 hover:text-white transition-colors shrink-0">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+                <div class="p-6 space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-100 text-sm">
+                        <div>
+                            <span class="text-xs text-slate-400 block">訓練機構</span>
+                            <span class="font-bold text-slate-800">${c.provider}</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">開課狀態 / 費用</span>
+                            <div class="flex items-center gap-2 mt-0.5">
+                                <span class="font-bold text-brand">${c.fee}</span>
+                                ${getStatusBadge(c.status)}
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">開課日期與時數</span>
+                            <span class="font-medium text-slate-700">${c.startDate} ${c.startDate !== c.endDate ? `至 ${c.endDate}` : ''} (${c.hours})</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">上課時段</span>
+                            <span class="font-medium text-slate-700">${c.schedule} ${c.timeDetail || ''}</span>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-xs text-slate-400 block">上課地點</span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-0.5">
+                                <span class="font-medium text-slate-700">${c.county}｜${c.address}</span>
+                                <a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-sky-600 hover:underline">
+                                    <i data-lucide="map" class="w-3.5 h-3.5"></i>開啟 Google 地圖
+                                </a>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">機構聯絡電話</span>
+                            <span class="font-medium text-slate-700">${c.phone || '請參考官方網站'}</span>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-400 block">建議參訓廠區</span>
+                            <div class="flex flex-wrap gap-1 mt-1">${getPlantBadges(c.plants) || '<span class="text-slate-500">全部廠區</span>'}</div>
+                        </div>
+                    </div>
+
+                    ${c.notes ? `
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
+                            <i data-lucide="file-text" class="w-4 h-4 text-safety"></i>課程備註與報名須知
+                        </h3>
+                        <p class="text-sm text-slate-600 bg-amber-50/70 border border-amber-100 rounded-xl p-3.5 leading-relaxed">${c.notes}</p>
+                    </div>` : ''}
+
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="check-square" class="w-4 h-4 text-emerald-600"></i>一般報名應備文件檢核
+                        </h3>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>身分證正反面影本</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>1吋脫帽半身照片 2~3 張</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>在職證明或勞保投保明細</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-500"></i>${c.type === '複訓' ? '原結業證書或技術士證影本' : '最高學歷畢業證書影本 (視課程規定)'}</li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleBookmark('${c.id}'); openDetailModal('${c.id}');" 
+                                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium border transition-colors ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'}">
+                                <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-500 text-amber-500' : ''}"></i>
+                                ${isBookmarked ? '已加入追蹤' : '加入追蹤清單'}
+                            </button>
+                            ${c.isCustom ? `
+                                <button onclick="handleDeleteCustom('${c.id}')" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-red-600 hover:bg-red-50 border border-red-200 transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>刪除
+                                </button>
+                            ` : ''}
+                        </div>
+                        <a href="${c.url}" target="_blank" rel="noopener noreferrer" 
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold text-white bg-safety hover:bg-amber-600 shadow-sm transition-colors">
+                            前往機構報名網頁
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    <div class="text-right pt-1">
+                        <a href="https://trains.osha.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-sky-600 transition-colors">
+                            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                            連結異常？前往職安署官方訓練網查詢
+                        </a>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function handleDeleteCustom(id) {
+            deleteCustomCourse(id);
+            closeDetailModal();
+            populateProviderDropdown();
+            render();
+            showToast('已刪除自訂課程');
+        }
+
+        // ==========================================
+        // 6. Export CSV (UTF-8 with BOM)
+        // ==========================================
+        function exportFilteredToCSV() {
+            const filtered = getFilteredCourses();
+            if (filtered.length === 0) {
+                showToast('目前沒有可匯出的課程資料');
+                return;
+            }
+            const headers = ['課程代碼', '課程名稱', '訓練類別', '課程分類', '適用廠區', '訓練機構', '縣市', '上課地址', '開課日期', '結訓日期', '時數', '開課時段', '費用', '報名狀態', '聯絡電話', '報名網址', '備註'];
+            const escapeCSV = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
+
+            const rows = filtered.map(c => [
+                c.code || '',
+                c.name,
+                c.type,
+                c.category,
+                (c.plants || []).join(' / '),
+                c.provider,
+                c.county,
+                c.address,
+                c.startDate,
+                c.endDate,
+                c.hours,
+                c.schedule,
+                c.fee,
+                c.status,
+                c.phone || '',
+                c.url,
+                c.notes || ''
+            ].map(escapeCSV).join(','));
+
+            const csvContent = '\uFEFF' + [headers.map(escapeCSV).join(','), ...rows].join('\r\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const today = new Date().toISOString().slice(0, 10);
+            link.href = url;
+            link.setAttribute('download', `職安衛訓練課程清單_${today}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast(`已成功匯出 ${filtered.length} 筆課程至 CSV`);
+        }
+
+        // ==========================================
+        // 7. Reset Filters & Event Bindings
+        // ==========================================
+        function resetFilters() {
+            document.getElementById('filterKeyword').value = '';
+            document.getElementById('filterCounty').value = '';
+            document.getElementById('filterType').value = '';
+            document.getElementById('filterCategory').value = '';
+            document.getElementById('filterProvider').value = '';
+            document.getElementById('filterSchedule').value = '';
+            document.getElementById('filterStatus').value = '';
+            document.getElementById('filterPlant').value = '';
+            document.getElementById('filterDateStart').value = '';
+            document.getElementById('filterDateEnd').value = '';
+            showOnlyBookmarks = false;
+            render();
+        }
+
+        function initEventListeners() {
+            // Filters
+            ['filterKeyword', 'filterCounty', 'filterType', 'filterCategory', 'filterProvider', 'filterSchedule', 'filterStatus', 'filterPlant', 'filterDateStart', 'filterDateEnd']
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    el.addEventListener(id === 'filterKeyword' ? 'input' : 'change', render);
+                });
+
+            document.getElementById('btnResetFilters').addEventListener('click', resetFilters);
+            document.getElementById('btnEmptyReset').addEventListener('click', resetFilters);
+
+            // Bookmarks filter toggle
+            document.getElementById('btnToggleBookmarks').addEventListener('click', () => {
+                showOnlyBookmarks = !showOnlyBookmarks;
+                render();
+            });
+            document.getElementById('btnClearBookmarkFilter').addEventListener('click', () => {
+                showOnlyBookmarks = false;
+                render();
+            });
+
+            // View mode toggles
+            const btnCard = document.getElementById('btnViewCard');
+            const btnTable = document.getElementById('btnViewTable');
+            btnCard.addEventListener('click', () => {
+                viewMode = 'card';
+                btnCard.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-brand text-white';
+                btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100';
+                render();
+            });
+            btnTable.addEventListener('click', () => {
+                viewMode = 'table';
+                btnTable.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors bg-brand text-white';
+                btnCard.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100';
+                render();
+            });
+
+            // CSV Export
+            document.getElementById('btnExportCSV').addEventListener('click', exportFilteredToCSV);
+
+            // Detail modal backdrop close
+            document.getElementById('detailModal').addEventListener('click', (e) => {
+                if (e.target.id === 'detailModal') closeDetailModal();
+            });
+
+            // Add course modal
+            const addModal = document.getElementById('addModal');
+            document.getElementById('btnOpenAddModal').addEventListener('click', () => {
+                addModal.classList.remove('hidden');
+            });
+            document.getElementById('btnCloseAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
+            document.getElementById('btnCancelAddModal').addEventListener('click', () => addModal.classList.add('hidden'));
+            addModal.addEventListener('click', (e) => {
+                if (e.target.id === 'addModal') addModal.classList.add('hidden');
+            });
+
+            // Cloud Sync modal events
+            const cloudModal = document.getElementById('cloudModal');
+            document.getElementById('btnOpenCloudModal').addEventListener('click', () => {
+                document.getElementById('cloudCsvUrl').value = cloudCsvUrl;
+                document.getElementById('cloudGasUrl').value = cloudGasUrl;
+                cloudModal.classList.remove('hidden');
+                lucide.createIcons();
+            });
+            document.getElementById('btnCloseCloudModal').addEventListener('click', () => cloudModal.classList.add('hidden'));
+            cloudModal.addEventListener('click', (e) => {
+                if (e.target.id === 'cloudModal') cloudModal.classList.add('hidden');
+            });
+            document.getElementById('btnExportTemplateCSV').addEventListener('click', exportTemplateCSV);
+            document.getElementById('btnSyncNow').addEventListener('click', async () => {
+                cloudCsvUrl = document.getElementById('cloudCsvUrl').value.trim();
+                cloudGasUrl = document.getElementById('cloudGasUrl').value.trim();
+                localStorage.setItem(STORAGE_KEYS.CLOUD_CSV_URL, cloudCsvUrl);
+                localStorage.setItem(STORAGE_KEYS.CLOUD_GAS_URL, cloudGasUrl);
+                if (!cloudCsvUrl && !cloudGasUrl) {
+                    showToast('請先輸入 CSV 網址或 GAS 網址');
+                    return;
+                }
+                await syncFromCloud(true);
+            });
+            document.getElementById('btnResetCloudConfig').addEventListener('click', () => {
+                cloudCsvUrl = '';
+                cloudGasUrl = '';
+                localStorage.removeItem(STORAGE_KEYS.CLOUD_CSV_URL);
+                localStorage.removeItem(STORAGE_KEYS.CLOUD_GAS_URL);
+                document.getElementById('cloudCsvUrl').value = '';
+                document.getElementById('cloudGasUrl').value = '';
+                loadState();
+                populateProviderDropdown();
+                render();
+                updateCloudStatusUI('local', '');
+                showToast('已恢復為本機預設資料');
+            });
+
+            // Submit new custom course
+            document.getElementById('addCourseForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const selectedPlants = Array.from(document.querySelectorAll('input[name="newPlants"]:checked')).map(cb => cb.value);
+                const newCourse = {
+                    id: 'custom-' + Date.now(),
+                    code: 'CUSTOM',
+                    name: document.getElementById('newName').value.trim(),
+                    type: document.getElementById('newType').value,
+                    category: document.getElementById('newCategory').value,
+                    provider: document.getElementById('newProvider').value.trim(),
+                    county: document.getElementById('newCounty').value,
+                    address: document.getElementById('newAddress').value.trim(),
+                    startDate: document.getElementById('newStartDate').value,
+                    endDate: document.getElementById('newEndDate').value,
+                    hours: document.getElementById('newHours').value.trim() || '6小時',
+                    schedule: document.getElementById('newSchedule').value,
+                    timeDetail: '',
+                    fee: document.getElementById('newFee').value.trim() || '請洽機構',
+                    status: document.getElementById('newStatus').value,
+                    plants: selectedPlants.length > 0 ? selectedPlants : ['竹山廠', '斗六原絲廠', '斗三廠'],
+                    url: document.getElementById('newUrl').value.trim(),
+                    phone: document.getElementById('newPhone').value.trim(),
+                    notes: document.getElementById('newNotes').value.trim(),
+                    isCustom: true
+                };
+
+                // If Mode B (GAS) is connected, POST the new course directly to Google Sheets
+                if (cloudMode === 'gas' && cloudGasUrl) {
+                    try {
+                        await fetch(cloudGasUrl, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(newCourse)
+                        });
+                        courses = [newCourse, ...courses];
+                        showToast('已寫入 Google 試算表並加入清單');
+                    } catch (err) {
+                        console.error('GAS POST failed:', err);
+                        saveCustomCourse(newCourse);
+                        showToast('雲端寫入失敗，已暫存至本機瀏覽器');
+                    }
+                } else {
+                    saveCustomCourse(newCourse);
+                    showToast('已成功新增自訂課程');
+                }
+
+                populateProviderDropdown();
+                e.target.reset();
+                addModal.classList.add('hidden');
+                render();
+            });
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            loadState();
+            updateBookmarkBadge();
+            populateProviderDropdown();
+            initEventListeners();
+            render();
+            if (cloudGasUrl || cloudCsvUrl) {
+                syncFromCloud(false);
+            }
+        });
+    </script>
+</body>
+</html>
