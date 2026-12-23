@@ -92,6 +92,9 @@
                                 <span class="w-1.5 h-1.5 rounded-full bg-slate-300"></span>
                                 本機預設資料
                             </span>
+                            <span id="auto-scrape-status" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+                                自動爬蟲狀態：讀取中...
+                            </span>
                         </div>
                     </div>
                 </div>
@@ -1680,6 +1683,81 @@
             }
         }
 
+        async function loadLatestAutoCourses() {
+            const statusEl = document.getElementById('auto-scrape-status');
+
+            try {
+                // 使用相對路徑 ./ 搭配時間戳記避免 GitHub Pages 子路徑 404 與瀏覽器快取
+                const resp = await fetch(`./latest_courses.json?t=${Date.now()}`);
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+                const payload = await resp.json();
+                const lastUpdated = payload.last_updated || '未知時間';
+                const autoList = Array.isArray(payload.courses) ? payload.courses : [];
+
+                // 判斷是否超過 72 小時未更新（提醒檢查爬蟲是否改版失敗）
+                let isStale = false;
+                if (payload.last_updated) {
+                    const updatedDate = new Date(payload.last_updated.replace(' ', 'T') + '+08:00');
+                    const diffHours = (Date.now() - updatedDate.getTime()) / (1000 * 60 * 60);
+                    if (!Number.isNaN(diffHours) && diffHours > 72) isStale = true;
+                }
+
+                // 更新頁首自動爬蟲狀態標籤樣式與文字
+                if (statusEl) {
+                    if (isStale) {
+                        statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200';
+                        statusEl.textContent = `⚠️ 自動抓取停滯：最後更新 ${lastUpdated}`;
+                    } else {
+                        statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200';
+                        statusEl.textContent = `自動更新：${lastUpdated}（ISHA 共 ${autoList.length} 筆）`;
+                    }
+                }
+
+                // 轉換為平台統一課程格式，並保留與 Google 試算表相同的欄位鍵名
+                const mappedCourses = autoList.map((item, idx) => ({
+                    id: `ISHA-AUTO-${idx + 1}`,
+                    code: `AUTO-${idx + 1}`,
+                    name: item.title || '',
+                    type: '依官網公告',
+                    category: '自動抓取 (ISHA)',
+                    org: item.source || '中華民國工業安全衛生協會 (ISHA)',
+                    provider: item.source || '中華民國工業安全衛生協會 (ISHA)',
+                    city: '依官網梯次',
+                    county: '依官網梯次',
+                    address: '詳見官方簡章網址',
+                    startDate: '',
+                    endDate: '',
+                    hours: item.hours ? `${item.hours}小時` : '',
+                    period: '',
+                    schedule: '依官網公告',
+                    timeDetail: '',
+                    fee: formatFee('洽詢機構'),
+                    status: '開放報名',
+                    phone: '',
+                    url: item.url || 'https://isha.org.tw/Msite/tech/TTST.aspx',
+                    plants: ['竹山廠', '斗六原絲廠', '斗三廠'],
+                    notes: '此課程由 GitHub Actions 自動爬蟲每日擷取自官方網頁，實際梯次日期與費用請以官方簡章為準。',
+                    isCustom: false
+                }));
+
+                // 以網址 (url) 去重複後合併進既有 courses 陣列，不覆蓋 Google 試算表資料
+                const existingUrls = new Set(courses.map(c => c.url));
+                const newItems = mappedCourses.filter(c => c.url && !existingUrls.has(c.url));
+                if (newItems.length > 0) {
+                    courses = [...courses, ...newItems];
+                    populateProviderDropdown();
+                    render();
+                }
+            } catch (err) {
+                console.warn('尚未讀取到 latest_courses.json:', err);
+                if (statusEl) {
+                    statusEl.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200';
+                    statusEl.textContent = '自動爬蟲資料：尚未產生或讀取失敗';
+                }
+            }
+        }
+
         function exportTemplateCSV() {
             const headers = ['課程代碼', '課程名稱', '訓練類別', '課程分類', '適用廠區', '訓練機構', '縣市', '上課地址', '開課日期', '結訓日期', '時數', '開課時段', '費用', '報名狀態', '聯絡電話', '報名網址', '備註'];
             const escapeCSV = (val) => `"${String(val || '').replace(/"/g, '""')}"`;
@@ -2405,15 +2483,16 @@
         }
 
         // Initialize App
-        document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', async () => {
             loadState();
             updateBookmarkBadge();
             populateProviderDropdown();
             initEventListeners();
             render();
             if (cloudGasUrl || cloudCsvUrl) {
-                syncFromCloud(false);
+                await syncFromCloud(false);
             }
+            await loadLatestAutoCourses();
         });
     </script>
 </body>
