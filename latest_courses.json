@@ -1,0 +1,590 @@
+{
+  "source_name": "中華民國工業安全衛生協會 (ISHA)",
+  "source_url": "https://isha.org.tw/Msite/tech/TTST.aspx",
+  "last_updated": "2026-12-23 10:23:26",
+  "total_count": 97,
+  "courses": [
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "甲種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "42.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "乙種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "35.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "丙種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "21.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "營造業甲種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "42.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDA0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "營造業乙種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "35.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDA1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "營造業丙種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "26.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDA2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "丁種職業安全衛生業務主管安全衛生教育訓練",
+      "hours": "6.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDEwMDA3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "職業安全管理師安全衛生教育訓練",
+      "hours": "130.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDIwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "職業衛生管理師安全衛生教育訓練",
+      "hours": "130.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDIwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "職業安全衛生管理員安全衛生教育訓練",
+      "hours": "115.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDIwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "甲級化學性因子作業環境監測人員安全衛生教育訓練",
+      "hours": "98.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDMwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "甲級物理性因子作業環境監測人員安全衛生教育訓練",
+      "hours": "79.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDMwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "乙級化學性因子作業環境監測人員安全衛生教育訓練",
+      "hours": "61.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDMwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "乙級物理性因子作業環境監測人員安全衛生教育訓練",
+      "hours": "56.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDMwMDA0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "施工安全評估人員安全衛生教育訓練",
+      "hours": "76.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDQwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "製程安全評估人員安全衛生教育訓練",
+      "hours": "82.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDQwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓氣體製造安全主任安全衛生教育訓練",
+      "hours": "22.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓氣體製造安全作業主管安全衛生教育訓練",
+      "hours": "21.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓氣體供應及消費作業主管安全衛生教育訓練",
+      "hours": "21.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "擋土支撐作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDA0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "模板支撐作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDA1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "隧道等挖掘作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDA2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "隧道等襯砌作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDA3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "鋼構組配作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDA4"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "露天開挖作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDA5"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "施工架組配作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDEw"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "有機溶劑作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDEx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "鉛作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDEy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "四烷基鉛作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDEz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "缺氧作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDE0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "特定化學物質作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDE1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "粉塵作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDE2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓室內作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDE3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "潛水作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDE4"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "屋頂作業主管安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDUwMDE5"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之固定式起重機或吊升荷重在一公噸以上之斯達卡式起重機操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之固定式起重機(架空式-機上操作)操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之固定式起重機(架空式-地面操作)操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之固定式起重機(伸臂式)操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDA0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之移動式起重機操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDA1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之移動式起重機(伸臂可伸縮)操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDA2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之移動式起重機(伸臂不伸縮)操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDA3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在三公噸以上之人字臂起重桿操作人員安全衛生教育訓練",
+      "hours": "38.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDA4"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊籠操作人員安全衛生教育訓練",
+      "hours": "26.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDA5"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "導軌或升降路之高度在二十公尺以上之營建用提升機操作人員安全衛生教育訓練",
+      "hours": "21.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDEw"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "甲級鍋爐操作人員安全衛生教育訓練",
+      "hours": "60.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDEx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "乙級鍋爐操作人員安全衛生教育訓練",
+      "hours": "50.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDEy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "丙級鍋爐操作人員安全衛生教育訓練",
+      "hours": "39.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDEz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "第一種壓力容器操作人員安全衛生教育訓練",
+      "hours": "35.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDE0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓氣體特定設備操作人員安全衛生教育訓練",
+      "hours": "35.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDE1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓氣體容器操作人員安全衛生教育訓練",
+      "hours": "35.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDYwMDE2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "小型鍋爐操作人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "荷重在一公噸以上之堆高機操作人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在零點五公噸以上未滿三公噸之固定式起重機操作人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在零點五公噸以上未滿三公噸之移動式起重機操作人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDA0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "吊升荷重在零點五公噸以上未滿三公噸之人字臂起重桿操作人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDA1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "使用起重機具從事吊掛作業人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDA2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "以乙炔熔接裝置或氣體集合熔接裝置從事金屬之熔接、切斷或加熱作業人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDA3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "火藥爆破作業人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDA4"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "胸高直徑七十公分以上之伐木作業人員安全衛生教育訓練",
+      "hours": "15.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDA5"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "機械集材運材作業人員安全衛生教育訓練",
+      "hours": "24.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDEw"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "作業室、氣閘室輸氣用空氣壓縮機作業人員安全衛生教育訓練",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDEx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "作業室輸氣調節用閥、旋塞作業人員安全衛生教育訓練",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDEy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "氣閘室輸、排調節用閥、旋塞作業人員安全衛生教育訓練",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDEz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "再壓室之操作作業人員安全衛生教育訓練",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDE0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高壓室內作業（一、二、以外者）人員安全衛生教育訓練",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDE1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "潛水作業人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDE2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "油輪清艙作業人員安全衛生教育訓練",
+      "hours": "18.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDE3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高空工作車操作人員安全衛生教育訓練",
+      "hours": "16.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDcwMDE4"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "勞工健康服務護理人員安全衛生教育訓練",
+      "hours": "52.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDgwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "從事勞工健康服務之護理及相關人員專業訓練",
+      "hours": "52.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTcwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "從事勞工健康服務之護理及相關人員在職教育訓練",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTcwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "急救人員安全衛生教育訓練",
+      "hours": "16.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MDkwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "一般安全衛生教育訓練",
+      "hours": "6.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTAwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "營造作業安全訓練(臺灣職安卡)",
+      "hours": "6.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTAwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "在職教育訓練",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTQwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "工作場所負責人、各級主管及職業安全衛生委員會成員於新擔任或在職於變更工作前",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "職業安全衛生委員會成員",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "營造作業",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "車輛系營建機械作業",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDA0"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "高空工作車作業",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDA1"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "缺氧作業",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDA2"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "局限空間作業及製造",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDA3"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "處置或使用危險物",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDA4"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "有害物作業之人員",
+      "hours": "3.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDA5"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "現場安全衛生監督人員安全衛生教育訓練",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDEw"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "無法分類",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTEwMDEx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "防火管理人訓練初訓",
+      "hours": "12.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTIwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "防火管理人訓練複訓",
+      "hours": "6.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTIwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "危險物品運送人員專業訓練",
+      "hours": "16.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTMwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "道路危險物品運送(初訓)(其他貨車)",
+      "hours": "16.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTMwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "道路危險物品運送(複訓)(其他貨車)",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTMwMDAz"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "道路危險物品運送(初訓)(罐槽車)",
+      "hours": "20.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTYwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "道路危險物品運送(複訓)(罐槽車)",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTYwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "其他(非法定班別)(請自行修改)",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTUwMDAx"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "就業服務實務訓練",
+      "hours": "0.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTUwMDAy"
+    },
+    {
+      "source": "中華民國工業安全衛生協會 (ISHA)",
+      "title": "勞工作業環境監測及暴露評估訓練",
+      "hours": "54.0",
+      "url": "https://isha.org.tw/Msite/tech/tech_lesson_info.aspx?NO=MTYwMDAz"
+    }
+  ]
+}
