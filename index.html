@@ -169,6 +169,162 @@
             </div>
         </section>
 
+        <!-- Route A: Real-Time Official Course Quick Lookup Panel -->
+        <section class="bg-white rounded-2xl border border-indigo-200 shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-50 via-sky-50 to-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-indigo-100">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="bg-indigo-600 text-white p-2 rounded-xl shrink-0 shadow-sm">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-800 flex flex-wrap items-center gap-2">
+                            即時課表快查入口區
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200">路線 A｜直連官方最新開課</span>
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">各機構即時開課資料請直接點擊以下直達連結至官方查詢頁，或於下方管理內部派訓清單</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <a href="https://trains.osha.gov.tw/" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white shadow-sm transition-colors">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span>職安署官方訓練網 (全台最齊全)</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    </a>
+                    <button type="button" id="btnToggleQuickLinks" class="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium text-slate-600 bg-white hover:bg-slate-100 border border-slate-200 transition-colors">
+                        <span id="quickLinksToggleText">收合</span>
+                        <i id="quickLinksToggleIcon" data-lucide="chevron-up" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="quickLinksBody" class="p-4 sm:p-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                    <!-- 雲林・彰化・全國重點 ISHA -->
+                    <a href="https://isha.org.tw/Msite/tech/serch.aspx" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-indigo-50 hover:border-indigo-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700">全台總查詢</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-indigo-700 leading-snug">中華民國工業安全衛生協會 (ISHA) — 課程總查詢</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://isha.org.tw/Msite/tech/tech_center_info.aspx?ID=008" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">雲林縣｜斗南</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-700 leading-snug">ISHA 雲林職訓中心 (斗南)</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://isha.org.tw/Msite/tech/tech_center_info.aspx?ID=007" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50 hover:border-amber-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700">彰化縣｜彰化市</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-700 leading-snug">ISHA 彰化職訓中心</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.5890300.com/class2b.aspx" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">雲林縣｜林內</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-700 leading-snug">社團法人台灣勞動職業安全衛生協會附設雲林職訓中心 (林內)</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.nt-industry.org.tw/pages/%E8%AA%B2%E7%A8%8B%E5%A0%B1%E5%90%8D" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-teal-50 hover:border-teal-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-teal-100 text-teal-700">南投縣｜南崗</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-teal-700 leading-snug">南投縣工業會</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-teal-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.yl-industry.org.tw/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-emerald-50 hover:border-emerald-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">雲林縣｜斗六</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-emerald-700 leading-snug">雲林縣工業會</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-emerald-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.ch-industry.org.tw/main.php?fid=06" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-amber-50 hover:border-amber-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-700">彰化縣</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-amber-700 leading-snug">彰化縣工業會</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-amber-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.cpc.org.tw/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-700">中區/全國</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-700 leading-snug">財團法人中國生產力中心 (CPC)</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://chia.org.tw/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-700">中區/全國</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-700 leading-snug">社團法人中華產業協會 (CHIA)</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.aosh.org.tw/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-700">中區/全國</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-700 leading-snug">中華民國勞工安全衛生教育協會</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 shrink-0 mt-1"></i>
+                    </a>
+
+                    <a href="https://www.cshm.org.tw/" target="_blank" rel="noopener noreferrer" 
+                       class="group flex items-start justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-sky-50 hover:border-sky-300 transition-all">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 mb-1">
+                                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-700">中區/全國</span>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 group-hover:text-sky-700 leading-snug">中國勞工安全衛生管理學會 (CSHM)</p>
+                        </div>
+                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-sky-600 shrink-0 mt-1"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
         <!-- Multi-Criteria Filter Panel -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100 mb-4">
@@ -2086,6 +2242,20 @@
         }
 
         function initEventListeners() {
+            // Quick Links collapsible panel
+            const btnToggleQuickLinks = document.getElementById('btnToggleQuickLinks');
+            if (btnToggleQuickLinks) {
+                btnToggleQuickLinks.addEventListener('click', () => {
+                    const body = document.getElementById('quickLinksBody');
+                    const text = document.getElementById('quickLinksToggleText');
+                    const icon = document.getElementById('quickLinksToggleIcon');
+                    const isHidden = body.classList.toggle('hidden');
+                    text.textContent = isHidden ? '展開' : '收合';
+                    icon.setAttribute('data-lucide', isHidden ? 'chevron-down' : 'chevron-up');
+                    lucide.createIcons();
+                });
+            }
+
             // Filters
             ['filterKeyword', 'filterCounty', 'filterType', 'filterCategory', 'filterProvider', 'filterSchedule', 'filterStatus', 'filterPlant', 'filterDateStart', 'filterDateEnd']
                 .forEach(id => {
