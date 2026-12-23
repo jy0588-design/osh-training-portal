@@ -1,0 +1,40 @@
+name: Auto Scrape ISHA Courses
+
+on:
+  # 每天台灣時間凌晨 06:00 自動執行（UTC 22:00）
+  schedule:
+    - cron: '0 22 * * *'
+  # 允許在 GitHub 網頁手動按「Run workflow」立即測試
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. 取得儲存庫檔案
+        uses: actions/checkout@v4
+
+      - name: 2. 設定 Python 環境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 3. 安裝必要套件
+        run: |
+          pip install requests beautifulsoup4
+
+      - name: 4. 執行 ISHA 爬蟲腳本與健康檢查
+        run: |
+          python scrape_isha.py
+
+      - name: 5. 若資料有變更，自動提交並更新至 GitHub
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add latest_courses.json
+          # 只有檔案內容真的有變動時才 commit，避免產生多餘紀錄
+          git diff --staged --quiet || (git commit -m "chore: 自動更新 ISHA 課程資料" && git push)
